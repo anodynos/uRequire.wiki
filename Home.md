@@ -1,1 +1,42 @@
-Welcome to the uRequire wiki!
+> Welcome to the home of **uRequire**, the JavaScript Universal Module Converter
+
+Stable Version: **0.4.0**
+
+Development Version: **master**
+
+## Documentation
+* [[Getting Started]]
+* [[Configuring Tasks]]
+* [[Sample Gruntfile]]
+* [[Creating Tasks]]
+* [[Creating Plugins]]
+
+### Advanced
+* [[Installing Grunt]]
+* [[Frequently Asked Questions]]
+* [[Project Scaffolding]]
+
+### Community
+* [[Help Resources]]
+* [[Who uses Grunt]]
+* [[Contributing]]
+
+### Migration guides
+* [[Upgrading from 0.3 to 0.4]]
+
+## API
+* [[grunt]]
+* [[grunt.config]]
+* [[grunt.event]]
+* [[grunt.fail]]
+* [[grunt.file]]
+* [[grunt.log]]
+* [[grunt.option]]
+* [[grunt.task]]
+* [[grunt.template]]
+* [[grunt.util]]
+
+### Other
+* [[Inside Tasks]]
+* [[Exit Codes]]
+
