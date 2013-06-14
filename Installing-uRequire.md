@@ -1,22 +1,24 @@
-##Installation & Usage
+##Installation
 
 uRequire has a command line converter that needs to be called globally:
 
-  `npm install urequire -g`
+		`npm install urequire -g`
 
 You 'll also need a local dependency of `'urequire'` for your modules-to-become-UMD, when those are running on node, so install locally also `npm install urequire` or add to your package.json. This actually gives your UMD modules a proxy to node's native require, allowing proper [paths resolution](https://github.com/anodynos/uRequire#bundleRelative-vs-fileRelative-paths), the [asynchronous](https://github.com/anodynos/uRequire#asynchronous-require) version of require, [loader plugin execution](https://github.com/anodynos/uRequire#requirejs-loader-plugins), [mappings](https://github.com/anodynos/uRequire#mappings) and better debugging information when things go wrong.
 
+##Usage
+
 Assuming you have your AMD/node modules in a structure like this
-<pre>
-src/
-    Application.js
-    views/
-          PersonView.js
-    models/
-          PersonModel.js
-    helpers/
-          helper.js
-</pre>
+
+		src/
+		    Application.js
+		    views/
+		          PersonView.js
+		    models/
+		          PersonModel.js
+		    helpers/
+		          helper.js
+
 
 The src/ directory is said to be your 'bundle root', in urequire terms. It's what you would set `baseUrl` to in requirejs, if your modules were in pure AMD format. All absolute dependencies (those not starting with `./`, `../` or `/`) would be relative to this bundle root, eg 'Application' or 'views/PersonView'. Every UMD file is aware of its location in the bundle and uses it in various ways, such as resolving paths, looking for 'requirejs.config.json', resolving baseUrl/paths & webRootMap etc.
 
