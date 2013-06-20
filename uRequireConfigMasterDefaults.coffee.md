@@ -1,0 +1,1 @@
+/mnt/tc/DevelopmentProjects/WebStormWorkspace/p/urequire/source/code/config/uRequireConfigMasterDefaults.coffee.md
