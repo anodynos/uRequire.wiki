@@ -2,18 +2,21 @@ The cautious Architect's intro
 
 ### A Universal Module Converter
 
-Right now uRequire converts only from *AMD and/or nodejs* **to UMD**  and **to pure AMD/nodejs**.
+uRequire converts from **AMD* and/or **nodejs** (or their hybrid) module format to **UMD**, to **pure AMD/nodejs** or a **combined** .js that runs everywhere.
 
-The aim is to provide conversion TO and FROM *ANY* JavaScript module systems. Many are obvious (eg Harmony) but it should also convert (and/or provide transparent runtimes) for plain old html `<script/>` (eg. to help authors of generic .js libs).
+The future aim of uRequire is to provide conversion TO and FROM *ANY* JavaScript module systems such as Harmony and simplify the authoring of code that is written in *anything* and runs *everywhere*.
 
-uRequire is using a [flexible template](https://github.com/anodynos/uRequire/tree/master/source/code/templates/ModuleGeneratorTemplates.coffee) written in pure Coffeescript, that can do wonders, albeit simple. An average CS coder would need <30 minutes for a 10 liner template like ['nodejs'](https://github.com/anodynos/uRequire/tree/6d04decd63e/source/code/templates/ModuleGeneratorTemplates.coffee#L146-161).
+uRequire is using a [flexible template](https://github.com/anodynos/uRequire/tree/master/source/code/templates/ModuleGeneratorTemplates.coffee) system written in pure Coffeescript, that can do wonders, albeit simple. An average CS coder would need <30 minutes for a 10 liner template like ['nodejs'](https://github.com/anodynos/uRequire/tree/6d04decd63e/source/code/templates/ModuleGeneratorTemplates.coffee#L146-161).
 
 ### Boilerplate no more!
 
 uRequire removes the *mud* from **UMD**, which is currently the *only true option* for cross-platform modular javascript development, but its *ugly*.
 
-U will no longer add UMD around your **non-modular code** to AMDdify the *deployment*.
-U are empowered to use modules to **better structure your code** during *development*.
+You will no longer need to add UMD around your **non-modular code** to AMDdify the *deployment*.
+
+You will no longer need to fall to the travesty of concatanation of .js files to produce your final `.js`.
+
+You are empowered to use modules to **better structure your code** during *development* and deploy in one simple step.
 
 Keep it DRY!
 
@@ -31,12 +34,21 @@ uRequire empowers code reuse & modularity without one-side locking.
 
 The lost **Java** dream of cross-platform execution (that flopped on browser) is becoming true with JavaScript *(the [10day toy language](http://en.wikipedia.org/wiki/Brendan_Eich)!, that won the browser and now nodejs takes Jobol to the server race. And then you have WinJS, appcelerator/mobile and who knows what in a few years!)*
 
-The aim is that when no browser/DOM or nodejs specifics are present, the same source code runs & tests on both *browser* and *nodejs* (and go on for WinJS, Titanium and whatever:-).
+The aim is that when no browser/DOM or nodejs specifics are present, the same source code runs & tests on both *browser* and *nodejs* (and in hte future WinJS, Titanium and whatever:-).
+
+You code is ready to be [deployed](deployment) on any environment [(even a non-AMD Web/Script)](combined-template) with a simple build step.
 
 ### Functionality injection
 
 uRequire can generate code and inject it on modules. With flexible templates (& parsers), it can also convert *code structure*.
 
-Hence popular *standardized* functionalities and structures (like [`noConflict()`](https://github.com/anodynos/uRequire/tree/6d04decd63e/source/code/templates/ModuleGeneratorTemplates.coffee#L74-92)), no longer have to be *hand-crafted*. The less code u write, the less errors and barriers!
+Popular *standardized* functionalities and structures like [`rootexports`](exporting-modules#simplified-rootexports) and [`noConflict()`](exporting-modules#generated-noconflict-functionality) no longer have to be *hand-crafted*.
+
+Using features like [`exports.bundle`](exporting-modules#dependencies.exports.bundle-a-dependencies-injection-mechanism) allows you to cleanly declare you bundle *global-looking* modules in one place, without poluting the global `window` object. The less code u write, the less errors and barriers!
+
+Finally, you can deploy your code in one step to run either on node or browser as separate module files (development mode) or as one [combined & optimized](combined-template) file, with or without AMD runtime.
 
 uRequire empowers a form of *declarative feature injection* for modules.
+
+
+

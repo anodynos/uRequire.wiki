@@ -4,7 +4,9 @@ uRequire has a command line converter that needs to be called globally:
 
 		`npm install urequire -g`
 
-You 'll also need a local dependency of `'urequire'` for your modules-to-become-UMD, when those are running on node, so install locally also `npm install urequire` or add to your package.json. This actually gives your UMD modules a proxy to node's native require, allowing proper [paths resolution](https://github.com/anodynos/uRequire#bundleRelative-vs-fileRelative-paths), the [asynchronous](https://github.com/anodynos/uRequire#asynchronous-require) version of require, [loader plugin execution](https://github.com/anodynos/uRequire#requirejs-loader-plugins), [mappings](https://github.com/anodynos/uRequire#mappings) and better debugging information when things go wrong.
+You 'll also need a local dependency of `'urequire'` for your modules-to-become-UMD, when those are running on node, so install locally also `npm install urequire` or add to your package.json.
+
+This actually gives your UMD modules a proxy to node's native require, allowing proper [paths resolution](flexible-path-conventions), the [asynchronous](asynchronous-require) version of require, [requirejs loader plugins](requirejs-loader-plugins) execution, [mappings](mappings) and better debugging information when things go wrong.
 
 ##Usage
 
@@ -68,24 +70,3 @@ The generated files will look similar to this:
 ```
 
 Your bundle files are ready to be deployed to Web/RequireJS and to node (by having 'urequire' locally installed via npm).
-
-### CMD options
-  -h, --help                     output usage information
-
-  -V, --version                  output the version number
-
-  -o, --dstPath <dstPath>  Output converted files onto this directory
-
-  -f, --forceOverwriteSources    Overwrite *source* files (-o not needed & ignored). Usefull if your source is not *real source*, eg you use coffeescript
-
-  -v, --verbose                  Print module processing information
-
-  -n, --noExport                 Ignore all web `rootExport`s in module definitions
-
-  -r, --webRootMap <webRootMap>  Where to map `/` when running in node. On RequireJS its http-server's root. Can be absolute or relative to bundle. Defaults to bundle.
-
-  -s, --scanAllow                By default, ALL require('') deps appear on []. to prevent RequireJS to scan @ runtime (event if there was none on []). With --s you can allow `require('')` scan @ runtime, for source modules that have no [] deps (eg nodejs source modules)
-
-  -a, --allNodeRequires          Pre-require all deps on node, even if they arent mapped to parameters, just like in AMD deps []. Preserves same loading order, but a possible slower starting up on node. They are cached nevertheless, so you might gain speed later.
-
-  -C, --Continue                 Dont bail out while processing (mainly on module processing errors)

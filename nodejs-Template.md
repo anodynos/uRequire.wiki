@@ -1,16 +1,18 @@
 ### Convert to pure nodejs module format
 
-You can issue a `urequire nodejs` or `build.template:'nodejs'` instead of the standard/recommended UMD (Universal Module Definition) format.
+You can issue a `urequire nodejs` or `build:template:'nodejs'` instead of the standard/recommended UMD (Universal Module Definition) format.
 
-  * *nodejs*-only is not recommended. It converts modules with a *pure* **nodejs** template, without uRequire's special [`require`](https://github.com/anodynos/uRequire/blob/master/source/code/NodeRequirer.coffee), thus loosing a lot of functionality:
+Template *nodejs*-only is not really recommended. It converts modules with a *pure* **nodejs** template, without uRequire's special [`require`](deployment#nodejs), thus loosing a lot of functionality:
 
-      * Runtime translation of paths like `models/PersonModel` to `../../models/PersonModel`, depending on where it was called from.
-      * Can't use the asynchronous version of `require(['dep'], function(dep){...})`
-      * Can't runn of loader plugins, like `text!...` or `json!...`
-      * There's no mapping of `/`, ie webRootMap etc or using the requirejs.config's `{baseUrl:"...."} or {paths:"lib":"../../lib"}`
+* Runtime translation of paths like `models/PersonModel` to `../../models/PersonModel`, depending on where it was called from.   You 'll still get build-time translated [bundleRelative paths](flexible-path-conventions#bundlerelative-vs-filerelative-paths), to their nodejs [fileRelative](flexible-path-conventions#bundlerelative-vs-filerelative-paths) equivalent.
 
-    You 'll still get build-time translated bundleRelative paths, to their nodejs fileRelative equivalent.
+* Can't use the asynchronous version of `require(['dep'], function(dep){...})`
+* Can't run [requirejs loader plugins](requirejs-loader-plugins), like `text!...` or `json!...`
 
-    Converted modules dont have a dependency on `npm install uRequire` to run, but the whole thing is too restrictive.
-    Neverthelss, if you're not using any of the above features, uRequire is a fine AMD-to-nodejs converter (but misses comments:-(, for now :-).
-    For a similar even simpler conversion (no path translation), see ['nodefy'](https://github.com/millermedeiros/nodefy).
+* There's no [mapping](mappings) of `/`, ie webRootMap etc or using the requirejs.config's `{baseUrl:"...."} or {paths:"lib":"../../lib"}`
+
+Converted modules dont have a dependency on `npm install uRequire` to run, but the whole thing is too restrictive.
+
+Neverthelss, if you're not using any of the above features, uRequire is a fine AMD-to-nodejs converter (but misses comments:-(, for now :-).
+
+For a similar even simpler conversion (no path translation), see ['nodefy'](https://github.com/millermedeiros/nodefy).

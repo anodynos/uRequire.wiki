@@ -8,16 +8,23 @@ Development Version: **master**
 * [[Quick Introduction]]
 * [[Ultimate Aims]]
 * [[Features]]
-
-## Documentation
 * [[Installing uRequire]]
-* [[Module Authoring]]
 * [[Deployment]]
-* [[uRequireConfigMasterDefaults.coffee]]
 
-## Declarative Injections
-* [[`rootExports` and `noConflict`]]
-* [[exports.bundle]]
+## Module Authoring
+* [[Universal Module Format]]
+* [[Flexible Path Conventions]]
+* [[Synchronous Require]]
+* [[Asynchronous Require]]
+* [[Exporting Modules]]
+* [[Mappings]]
+* [[RequireJS Loader Plugins]]
+* [[Authoring Notes and Warnings]]
+
+## Using & Configuration
+* [[Using uRequire]]
+* [[CLI Options]]
+* [[uRequireConfigMasterDefaults.coffee]]
 
 ## Conversion Templates
 * [[`UMD` Template]]
@@ -26,32 +33,9 @@ Development Version: **master**
 * [[`combined` Template]]
 * [[`your-custom` Template]]
 
-
 ### Misc
 * [[Frequently Asked Questions]]
+* [[History]]
+* [[Future]]
 * [[Acknowledgements]]
-
-### Community
-* [[Help Resources]]
-* [[Who uses Grunt]]
 * [[Contributing]]
-
-### Migration guides
-* [[Upgrading from 0.3 to 0.4]]
-
-## Config
-* [[grunt]]
-* [[grunt.config]]
-* [[grunt.event]]
-* [[grunt.fail]]
-* [[grunt.file]]
-* [[grunt.log]]
-* [[grunt.option]]
-* [[grunt.task]]
-* [[grunt.template]]
-* [[grunt.util]]
-
-### Other
-* [[Inside Tasks]]
-* [[Exit Codes]]
-
