@@ -1,5 +1,7 @@
 > Welcome to the home of **uRequire**, the JavaScript Universal Module Converter
 
+This documentation is best views at [urequire.org](http://urequire.org)
+
 Stable Version: **0.4.0**
 
 Development Version: **master**
@@ -27,11 +29,11 @@ Development Version: **master**
 * [[uRequireConfigMasterDefaults.coffee]]
 
 ## Conversion Templates
-* [[`UMD` Template]]
-* [[`AMD` Template]]
-* [[`nodejs` Template]]
-* [[`combined` Template]]
-* [[`your-custom` Template]]
+* [[UMD Template]]
+* [[AMD Template]]
+* [[nodejs Template]]
+* [[combined Template]]
+* [[your-custom Template]]
 
 ### Misc
 * [[Frequently Asked Questions]]

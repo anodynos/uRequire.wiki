@@ -11,7 +11,7 @@ More refactoring:
 
 * Improved error handling: UError, allowing nested errors & props.
 
-* config blending (derive)
+* config blending (derive) is cleaner
 
 # 0.3.0
 

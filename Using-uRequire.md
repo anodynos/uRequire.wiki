@@ -5,9 +5,7 @@ uRequire can be used in its simplest form via the CLI, running `$ urequire ...` 
 
 As a simple CLI example that converts all modules to UMD, you should execute:
 
-```
-urequire UMD ./src -o ./build -v -w
-```
+    urequire UMD ./src -o ./build -v -w
 
 This will convert all modules in `./src` using UMD template and place them onto `./build`, using `verbose` & `watch` options.
 
@@ -15,9 +13,7 @@ This will convert all modules in `./src` using UMD template and place them onto 
 
 Alternatively you can have one or more config files as input to your CLI execution:
 
-```
-urequire config WidgetConfig.coffee,ProjectConfig.json -d 10
-```
+    urequire config WidgetConfig.coffee,ProjectConfig.json -d 10
 
 This will run uRequire using values from `WidgetConfig.coffee` and `ProjectConfig.json`, the left ones having precedence over ones on the right (those on the right are similar to *defaults*).
 
@@ -25,6 +21,7 @@ A config file is ususally a node module that exports the `config` object. It can
 
 An example:
 
+    # myConfig.coffee
     module.exports =
       main: 'MainModule'
       path: './source/code'
@@ -36,8 +33,16 @@ An example:
 
 CLI options can also be passed, having precedence over all config files. In general uRequire config files are much more powerful and versatile than plain CLI options - see [uRequireConfigMasterDefaults.coffee](urequireconfigmasterdefaults.coffee)
 
-
 ## Using with grunt & grunt-urequire
 
-You can use the [grunt-urequire](https://github.com/aearly/grunt-urequire) plugin for [gruntjs](http://gruntjs.com), using the same configuration format as in config files.
+You can use the [grunt-urequire](https://github.com/aearly/grunt-urequire) plugin for [gruntjs](http://gruntjs.com), using the same configuration format as in config files. Each config object becomes a grunt target/task and you can `derive` one from another or simply inherit `_defaults`.
 
+## Using within your code
+
+Within your tool's code, using `urequire.BundleBuilder` endpoint like this:
+
+    childConfig = {...}; parentConfig = {...};
+    urequire = require('./urequire');
+    bundleBuilder = new urequire.BundleBuilder([childConfig, parentConfig]);
+    bundleBuilder.buildBundle();  # build the given `bundle` with given `build`
+    bundleBuilder.watch();        # optionally watch for changes, rebuilding as needed

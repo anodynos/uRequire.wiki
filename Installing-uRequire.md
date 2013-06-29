@@ -1,4 +1,4 @@
-##Installation
+## Installation
 
 uRequire has a command line converter that needs to be called globally:
 
@@ -8,7 +8,7 @@ You 'll also need a local dependency of `'urequire'` for your modules-to-become-
 
 This actually gives your UMD modules a proxy to node's native require, allowing proper [paths resolution](flexible-path-conventions), the [asynchronous](asynchronous-require) version of require, [requirejs loader plugins](requirejs-loader-plugins) execution, [mappings](mappings) and better debugging information when things go wrong.
 
-##Usage
+## Basic Usage
 
 Assuming you have your AMD/node modules in a structure like this
 
@@ -34,9 +34,9 @@ define(['models/PersonModel'], function(PersonModel) {
 });
 ```
 
-and similarly for the others. Note that the above is using the 'relaxed' form.
+and similarly for the others. Note that even this tiny valid-looking module is authored in the 'relaxed' [Universal Module Format](Universal-Module-Format), [_that would NOT as plain AMD_](frequently-asked-questions#what-does-urequire-relaxed-notation-solve).
 
-Remember that other modules in the same bundle can be authored as nodejs modules. For example  'models/PersonModel.js' can be :
+Remember that other modules in the same bundle can be authored as plain nodejs or AMD modules. For example  'models/PersonModel.js' can be :
 
 ```js
 var helper = require('helpers/helper.js');
@@ -70,3 +70,5 @@ The generated files will look similar to this:
 ```
 
 Your bundle files are ready to be deployed to Web/RequireJS and to node (by having 'urequire' locally installed via npm).
+
+Check [Using uRequire](Using-uRequire) for usage details.
