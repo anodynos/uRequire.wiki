@@ -1,6 +1,6 @@
 > Welcome to the home of **uRequire**, the JavaScript Universal Module Converter
 
-This documentation is best views at [urequire.org](http://urequire.org)
+This documentation is best viewed at [urequire.org](http://urequire.org)
 
 Stable Version: **0.4.0**
 
