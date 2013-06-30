@@ -195,7 +195,7 @@ Each resource converter can deal with either:
 
   * a **Module**, which is *javascript code* with node/commonjs `require` or AMD style `define`/`require` dependencies. Each module is converted just like a *textual/utf-8* **Resource**, but its dependencies come into play and ultimately it is converted through the chosen [`template`](urequireconfigmasterdefaults.coffee#build.template). Its is again denoted either via key `isModule:true` or via a lack of `'!'` flag preceding name (key has precedence).
   
-### final 
+### resources finale
 
 Each converter that matches a resource filename, is used in turn during the build process, converting from one format to the next, using the converted source and dstFilename as the input to the next converter. A resource converter can denote it self as `isFinal:true` (or use a flag `'*'`). For `isFinal:true` converters, uRequire will not go through subsequent resource converters (i.e only the first matching resource converter will be used).
 
@@ -396,7 +396,7 @@ Output converted files onto this
 
 Output on the same directory as the _source_ [`bundle.path`](urequireconfigmasterdefaults.coffee#bundle.path), overwriting all files. Useful if your sources are not *real sources*.
 
-WARNING: when true, [build.dstPath](urequireconfigmasterdefaults.coffee#build.dstPath) is ignored and takes the value of [`bundle.path`](urequireconfigmasterdefaults.coffee#bundle.path).
+@note: Be warned that when `true`, [build.dstPath](urequireconfigmasterdefaults.coffee#build.dstPath) is ignored and always takes the value of [`bundle.path`](urequireconfigmasterdefaults.coffee#bundle.path).
 
       forceOverwriteSources: false
 
@@ -416,7 +416,9 @@ The *watch feature* of uRequire works with:
 
 * Standalone urequireCmd, setting `watch: true` or -w flag.
 
-* Instead of `watch:true`, you use [grunt-urequire >=0.4.4](https://github.com/aearly/grunt-urequire) & [grunt-contrib-watch >=0.4.4](https://github.com/gruntjs/grunt-contrib-watch). 
+* Instead of `watch:true`, you use [grunt-urequire >=0.4.4](https://github.com/aearly/grunt-urequire) & [grunt-contrib-watch >=0.4.4](https://github.com/gruntjs/grunt-contrib-watch).
+
+@note at each `watch` event there is a *partial build* carried out. You are advised to have a full build (eg run the `urequire:xxx` grunt task before running `watch: xxx: tasks: ['urequire:xxx']`) within the same invocation of grunt (eg run `grunt urequire:xxx watch:xxx`) so that all modules & their dependencies are loaded. In some cases (eg `combined` template) a full build is enforced by urequire.
 
       watch: false
 
@@ -432,7 +434,9 @@ When true, it ignores all rootExports {& noConflict()} defined in all module fil
 
 * Use `'bundle'` instead of `true` to ignore those defined in `bundle.exports.root` @todo: NOT IMPLEMENTED
 
-* Use 'all' to ignore all root exports @todo: NOT IMPLEMENTED
+* Use `'all'` to ignore all root exports @todo: NOT IMPLEMENTED
+
+@type boolean | 'bundle' | 'all'
 
       noRootExports: false
 
