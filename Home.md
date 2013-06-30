@@ -38,6 +38,6 @@ Development Version: **master**
 ### Misc
 * [[Frequently Asked Questions]]
 * [[History]]
-* [[Future]]
+* [[Future Directions]]
 * [[Acknowledgements]]
 * [[Contributing]]

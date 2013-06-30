@@ -1,15 +1,33 @@
+# 0.4.1 - Latest release
 
-# 0.4.0 - Latest release
+* `bundle.resources` converters now have an `isAfterTemplate` field - allows you to run code transformations either BEFORE (default) or after template has been applied to each Module.
 
-Watch option / build only changed files / cache bundle & module info, all aiming to quickest possible (re)conversion.
+* Bug fixing & improved documentation.
 
-Config format matures a lot (but still supports v0.3 fields as DEPRACATED)
+# 0.4.0
+
+`Watch`ing of builds is now an option:
+
+* builds only changed files
+
+* cache bundle & module info
+
+* quickest possible (re)conversion
+
+* suports partial builds & forces full build if needed (eg. 'combined' template)
+
+
+Config format matures a lot (but still supports v0.3 fields as DEPRACATED):
+
+  * `bundle.filez` works with minimatch (like grunt's `files`) & RegExps.
+
+  * derivation is working properly & is documented better
 
 More refactoring:
 
 * Better handling of resources: BundleFile <- UResource <- UModule
 
-* Improved error handling: UError, allowing nested errors & props.
+* Improved error handling (UError, allowing nested errors & props) & debuging information.
 
 * config blending (derive) is cleaner
 
