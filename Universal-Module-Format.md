@@ -46,8 +46,8 @@ uRequire guarantees that your modules are correctly translated and execute on bo
 
 The idiosyncrasies and limitations of module formats are waived, so you can focus on what is important: you modular code that can be expressed in the easiest sensible way possible.
 
-For instance you can use both the syntax of [sync](synchronous-require) & [asynch](asynchronous-require) require, mix [absolute/bundleRelative with fileRelative](flexible-path-conventions#bundlerelative-vs-filerelative-paths) paths, forget about requiring [`require` or `module`/`exports`](synchronous-require#no-more-require-module-exports-declarations) and just be sure that your code will [execute on both runtimes](deployment) in a consistent way.
+For instance you can use both the syntax of [synchronous](synchronous-require) & [asynchronous](asynchronous-require) require, mix [absolute/bundleRelative with fileRelative](flexible-path-conventions#bundlerelative-vs-filerelative-paths) paths, forget about requiring [`require` or `module`/`exports`](synchronous-require#no-more-require-module-exports-declarations) and just be sure that your code will [execute on both runtimes](deployment) in a consistent way.
 
 ## Future
 
-In the future other modules formats like [ES6 harmony:modules](http://wiki.ecmascript.org/doku.php?id=harmony:modules) can be used as source or target.
+In the future other modules formats like [ES6 harmony:modules](http://wiki.ecmascript.org/doku.php?id=harmony:modules) can be used as source or target. But that is only a tiny point of [future directions of uRequire](Future-Directions).

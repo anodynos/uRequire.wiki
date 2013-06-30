@@ -10,7 +10,7 @@ With a simple build step, uRequire converts your modules to UMD (& more) using s
 
 Your source can be written either in the 'strict' AMD format `define([], function(){})` or the nodejs/commonjs `require('dep')`.
 
-But, you can also use a *relaxed* or *hybrid* version, (eg. use asynch `require([], fn)`s everywhere) and extra kinky features.
+But, you can also use a *relaxed* or *hybrid* [Universal Module Format](Universal-Module-Format), for example using asynchronous `require([], fn)`s everywhere) and extra kinky features.
 
 uRequire converts it to suitable UMD format that can be deployed everywhere.
 
@@ -20,14 +20,14 @@ uRequire converts it to suitable UMD format that can be deployed everywhere.
 
  * Universal [path translations](flexible-path-conventions), eg from `../../../PersonModel` to `data/PersonModel`.
 
- * Never miss a `require('')` declaration on `define([],...)` that [halts your app](synchronous-require#never-miss-a-dependency).
+ * Freely use [synchronous `require('mylib')`](synchronous-require) **on AMD** and asynchronous calls [`require(['...'], function(){...})`](asynchronous-require) **on nodejs**.
 
- * Use AMD asynchronous calls [`require(['...'], function(){...})` on nodejs](asynchronous-require).
+ * Never miss a `require('')` declaration on `define([],...)` that [halts your app](synchronous-require#never-miss-a-dependency).
 
  * You can use [RequireJS loader plugins](requirejs-loader-plugins).
 
  * Forget hand-coding boring module features like exporting modules to [`root`/`global`/`window`](exporting-modules#simplified-rootexports), or implementing [`noConflict()`](exporting-modules#generated-noconflict-functionality) etc.
 
- * Build to a single `.js` file via the `combined` template, and have it run everywhere (even a browser *without* AMD loader).
+ * Build to a single `.js` file via the [`combined` template](combined-template), and have it run everywhere (even a browser *without* AMD loader).
 
 **`{"uDeclare": "uRequire does all this magic for you."}`**

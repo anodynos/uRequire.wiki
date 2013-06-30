@@ -10,7 +10,9 @@ But with dynamic environments & languages like javascript, you should be able to
 
 Out of your whole code base, you application server should be able to dynamically determine what dependencies 'MyLib.js' requires, bundle them all up and send it to the client. Caching would make this really scalable; only when the code base changes there would be a need for one build of each requested dependency.
 
-uRequire is currently a *build system* by accident, but since its aware of modules & dependencies, it could evolve into something like a dynamic code serving system.
+In same way, you can still do this with current version: just set `template:'combined'` and `main:'someModule'` and only 'someModule' and its dependencies will be bundled by requirejs.
+
+uRequire is currently a *build system by accident*, but since its aware of modules & dependencies, it could evolve into something like a dynamic code serving system.
 
 ## Dynamic Resource Loaders
 
@@ -36,14 +38,15 @@ Although at its infancy, [`bundle.resources`](uRequireConfigMasterDefaults.coffe
 
 Not much of a plugin eh? It works in the most minimal way; the only thing required is `npm install LiveScript`
 
-* concat type tasks are also trivial - check this concat task (coffee):
+* concat type tasks are also trivial - check this concat task (coffee) from [uBerscore](https://github.com/anodynos/uBerscore/blob/9112b5dfd/Gruntfile.coffee#L43-L48):
 
-        [ '*inject VERSION to uberscore.js', ['uberscore.js']
+        [ '*inject VERSION to uberscore.js',
+          ['uberscore.js']
           (source)-> "var VERSION = '#{ pkg.version }'; \n #{source}"]
 
-In summary, with `bundle.resources` as they are in 0.4.1, you can devise any short of plugin:
+In summary, with `bundle.resources` as they are in 0.4.1, you can devise any short of *'plugin'*:
 
-  * Code compilation of modules written in any languge that produces pure commonjs/AMD javascript.
+  * Code compilation of modules written in any languge that produces pure commonjs/AMD javascript (typescript, coco etc).
 
   * Code transformations (eg remove debug code - i.e starting with `if (debug) ...`)
 
@@ -55,7 +58,9 @@ In summary, with `bundle.resources` as they are in 0.4.1, you can devise any sho
 
 More functionality is needed towards this aim :
 
-* in memory pipelines must become more flexible, perhaps having some information about where to go next.
+* In memory pipelines need more thought and should be more sound; having some information about where to go next would be good.
+
+* handling of non-textual resources (gifs etc)
 
 * Currently when the same `dstFilename` is encountered in two or more resources/modules, an error is raised. But this could perhaps mean *pre-* or *post-* conversion concatenation:
 
