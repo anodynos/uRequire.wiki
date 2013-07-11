@@ -44,7 +44,7 @@ Not much of a plugin eh? It works in the most minimal way; the only thing requir
           ['uberscore.js']
           (source)-> "var VERSION = '#{ pkg.version }'; \n #{source}"]
 
-In summary, with `bundle.resources` as they are in 0.4.1, you can devise any short of *'plugin'*:
+In summary, with `bundle.resources` as they are in 0.4.2, you can devise any short of *'plugin'*:
 
   * Code compilation of modules written in any languge that produces pure commonjs/AMD javascript (typescript, coco etc).
 

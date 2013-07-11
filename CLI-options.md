@@ -2,7 +2,7 @@ The simplest was to use uRequire is its CLI, running `$ urequire ...` (with `npm
 
 ```
 $ urequire -VERSION
-0.4.0beta2
+0.4.3
 
 $ urequire -h
 
@@ -81,5 +81,5 @@ Notes:
 
   - configFiles can be written as a .js module, .coffee module, json and much more - see 'butter-require'
 
-  uRequire version 0.4.0beta2
+  uRequire version 0.4.3
 ```

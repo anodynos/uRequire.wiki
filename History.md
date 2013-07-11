@@ -1,4 +1,12 @@
-# 0.4.1 - Latest release
+# 0.4.2 - Latest release
+
+Just bug fixing
+
+* `bundle.copy` where it belongs, working with arrayizePusher.
+
+* dependencies bindings (eg `dependencies.exports.bundle`) derivation is much more robust.
+
+# 0.4.1
 
 * `bundle.resources` converters now have an `isAfterTemplate` field - allows you to run code transformations either BEFORE (default) or after template has been applied to each Module.
 
