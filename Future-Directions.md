@@ -30,21 +30,17 @@ __Who needs plugins ? All resources just need some conversion, dont they?__
 
 Although at its infancy, [`bundle.resources`](MasterDefaultsConfig.coffee#bundle.resources) aims to power a streamlined light-weight conversion process. With its in memory conversion pipeline and its simplistic declaration, you can easily define :
 
-* new types of modules source languages (eg. `Typescript`, `coco` etc). For example check how trivial the `LiveScript` module converter from [uRequireConfigMasterDefaults](MasterDefaultsConfig.coffee#bundle.resources) is (coffee):
+* new types of modules source languages (eg. `Livecript`, `coco` etc). For example check how trivial the `coco` module converter from [MasterDefaultsConfig](MasterDefaultsConfig.coffee#bundle.resources) is (coffee):
 
-         [ '*LiveScript', [ '**/*.ls']
-          (source)-> (require 'LiveScript').compile source, bare:true
-          '.js']
+         [ '$coco', [ '**/*.co'], (-> (require 'LiveScript').compile @source, bare:true), '.js']
 
 Not much of a plugin eh? It works in the most minimal way; the only thing required is `npm install LiveScript`
 
-* concat type tasks are also trivial - check this concat task (coffee) from [uBerscore](https://github.com/anodynos/uBerscore/blob/9112b5dfd/Gruntfile.coffee#L43-L48):
+* concat type tasks are also trivial - check this concat task (coffee) from [uBerscore](https://github.com/anodynos/uBerscore):
 
-        [ '*inject VERSION to uberscore.js',
-          ['uberscore.js']
-          (source)-> "var VERSION = '#{ pkg.version }'; \n #{source}"]
+        [ 'injectVERSION',['uberscore.js'], ->"var VERSION = '#{pkg.version}';\n#{@source}"]
 
-In summary, with `bundle.resources` as they are in 0.4.2, you can devise any short of *'plugin'*:
+In summary, with `bundle.resources` as they are in 0.5.x, you can devise any short of *'plugin'*:
 
   * Code compilation of modules written in any languge that produces pure commonjs/AMD javascript (typescript, coco etc).
 

@@ -2,9 +2,7 @@
 
 This documentation is best viewed at [urequire.org](http://urequire.org)
 
-Stable Version: **0.4.2**
-
-Development Version: **master**
+Latest Version: **0.5.0**
 
 ## Introduction
 * [[Quick Introduction]]
