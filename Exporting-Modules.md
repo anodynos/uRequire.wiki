@@ -43,7 +43,7 @@ In future uRequire versions you'll be able to a) pass an 'exclude' array param &
 
 ##  **dependencies.exports.bundle**, a dependencies-injection mechanism:
 
-With [`dependencies.exports.bundle` config option](urequireconfigmasterdefaults.coffee#bundle.dependencies.exports.bundle) you can declare bundle-wide *global-looking* dependencies, that work on Web & nodejs. These are implicitly available in all your modules, without repeating the `require`s.
+With [`dependencies.exports.bundle` config option](MasterDefaultsConfig.coffee#bundle.dependencies.exports.bundle) you can declare bundle-wide *global-looking* dependencies, that work on Web & nodejs. These are implicitly available in all your modules, without repeating the `require`s.
 
 For example, if you use `['lodash', 'backbone', 'myLib', ...]` in all your bundle modules, just use a `dependencies.exports.bundle: ['lodash', 'backbone', 'myLib']` and its saving you from having to require 'em in **every module of your bundle**.
 

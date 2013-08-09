@@ -97,7 +97,7 @@ U can think of this project as a distant counterpart to [browserify](https://git
 
 Check [github.com/anodynos/uBerscore](https://github.com/anodynos/uBerscore) project (which actually powers uRequire):
 
-* Just have a glance at the simple code structure of the `main`(urequireconfigmasterdefaults.coffee#bundle.main) 'uberscore.coffee'.
+* Just have a glance at the simple code structure of the `main`(MasterDefaultsConfig.coffee#bundle.main) 'uberscore.coffee'.
 
 * See `examples/uBerscoreExample_XXX.html` and `spec/specRunnerXXX.html` for how each build is used.
 
@@ -105,7 +105,7 @@ Check [github.com/anodynos/uBerscore](https://github.com/anodynos/uBerscore) pro
 
 * In `Gruntfile.coffee` check the `urequire:xxx` tasks to see some documented examples using [grunt-urequire](https://github.com/aearly/grunt-urequire).
 
-* For the full config documentation see [`uRequireConfigMasterDefaults.coffee`](uRequireConfigMasterDefaults.coffee).
+* For the full config documentation see [`MasterDefaultsConfig.coffee`](MasterDefaultsConfig.coffee).
 
 #### amd-utils tutorial
 

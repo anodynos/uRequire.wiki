@@ -28,9 +28,9 @@ Many considerations are needed here, but it'll be an excellent way to unify how 
 
 __Who needs plugins ? All resources just need some conversion, dont they?__
 
-Although at its infancy, [`bundle.resources`](uRequireConfigMasterDefaults.coffee#bundle.resources) aims to power a streamlined light-weight conversion process. With its in memory conversion pipeline and its simplistic declaration, you can easily define :
+Although at its infancy, [`bundle.resources`](MasterDefaultsConfig.coffee#bundle.resources) aims to power a streamlined light-weight conversion process. With its in memory conversion pipeline and its simplistic declaration, you can easily define :
 
-* new types of modules source languages (eg. `Typescript`, `coco` etc). For example check how trivial the `LiveScript` module converter from [uRequireConfigMasterDefaults](uRequireConfigMasterDefaults.coffee#bundle.resources) is (coffee):
+* new types of modules source languages (eg. `Typescript`, `coco` etc). For example check how trivial the `LiveScript` module converter from [uRequireConfigMasterDefaults](MasterDefaultsConfig.coffee#bundle.resources) is (coffee):
 
          [ '*LiveScript', [ '**/*.ls']
           (source)-> (require 'LiveScript').compile source, bare:true

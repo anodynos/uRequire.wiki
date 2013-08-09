@@ -26,7 +26,8 @@ Development Version: **master**
 ## Using & Configuration
 * [[Using uRequire]]
 * [[CLI Options]]
-* [[uRequireConfigMasterDefaults.coffee]]
+* [[MasterDefaultsConfig.coffee]]
+* [[ResourceConverters.coffee]]
 
 ## Conversion Templates
 * [[UMD Template]]

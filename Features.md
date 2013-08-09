@@ -22,6 +22,6 @@
 
 * Requires no additional dependency on Web AMD/RequireJs. On nodejs you 'll need `npm install urequire` to execute UMD modules, which gives you extra [deployment functionality](deployment).
 
-* [Watch](urequireconfigmasterdefaults.coffee#build.watch) your building process, automatically building only changed files.
+* [Watch](MasterDefaultsConfig.coffee#build.watch) your building process, automatically building only changed files.
 
 * Easily build a [combined `.js`](combined-template) file of your bundle that runs on Web/Script, Web/AMD and nodejs.

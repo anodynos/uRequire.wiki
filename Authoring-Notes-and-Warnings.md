@@ -1,4 +1,4 @@
-- `.coffee` files are valid source modules. All modules are compiled and parsed only as javascript; Module [generation is again just javascript](https://github.com/anodynos/urequire/issues/14). If you want to have `.iced`, `.coco`, `.ts` etc as modules, its VERY easy: you dont need a a plugin, just declare it on [bundle.resources](urequireconfigmasterdefaults.coffee#bundle.resources).
+- `.coffee` files are valid source modules. All modules are compiled and parsed only as javascript; Module [generation is again just javascript](https://github.com/anodynos/urequire/issues/14). If you want to have `.iced`, `.coco`, `.ts` etc as modules, its VERY easy: you dont need a a plugin, just declare it on [bundle.resources](MasterDefaultsConfig.coffee#bundle.resources).
 
 * Your `require`s *should* use a string, eg `require('myModule')`. Requires that evaluate at runtime, eg `require(myVar + 'module')` can't be possibly be evaluated at parse time, and thus are *unsafe*.
 

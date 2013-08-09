@@ -31,7 +31,7 @@ An example:
       optimize: true
       debugLevel: 20
 
-CLI options can also be passed, having precedence over all config files. In general uRequire config files are much more powerful and versatile than plain CLI options - see [uRequireConfigMasterDefaults.coffee](urequireconfigmasterdefaults.coffee)
+CLI options can also be passed, having precedence over all config files. In general uRequire config files are much more powerful and versatile than plain CLI options - see [MasterDefaultsConfig.coffee](MasterDefaultsConfig.coffee)
 
 ## Using with grunt & grunt-urequire
 
