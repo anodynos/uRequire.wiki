@@ -32,7 +32,7 @@ Although at its infancy, [`bundle.resources`](MasterDefaultsConfig.coffee#bundle
 
 * new types of modules source languages (eg. `Livecript`, `coco` etc). For example check how trivial the `coco` module converter from [MasterDefaultsConfig](MasterDefaultsConfig.coffee#bundle.resources) is (coffee):
 
-         [ '$coco', [ '**/*.co'], (-> (require 'LiveScript').compile @source, bare:true), '.js']
+         [ '$coco', [ '**/*.co'], (-> (require 'coco').compile @source, bare:true), '.js']
 
 Not much of a plugin eh? It works in the most minimal way; the only thing required is `npm install LiveScript`
 
