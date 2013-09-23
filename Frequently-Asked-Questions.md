@@ -127,15 +127,11 @@ if you run it with `jasmine-node UMD/tests/spec --matchall` it will fail to find
 So just add a `requirejs.config.json` on the specs bundle root (tests/spec), copying from the requirejs config used in SpecRunner.html:
 
 ```js
+//file 'UMD/tests/spec/requirejs.config.json' on
 {"paths": {"src" : "../../src"}}
 ```
-(dont forget to convert to real JSON - ie enclose keys/values with double quotes)
 
-Now if you run jasmine again, almost all tests will run ok, with only two exceptions:
-
-  a) Few specs requring some DOM related objects like `window` and `document`, which is well expected.
-
-  b) Two specs in `spec\array\spec-forEach.js` titled 'should support arrays with missing items' fails because uglifyJs that is used by uRequire to parse & regenerate the code is changing the mis_ing-items array `[ 5, ,7 ]` to `[ 5, undefined, 7 ]` and there is nothing I can do about it! Perhaps uglify2 or another parser would solve this...
+Now if you run jasmine, all tests will run ok (but 3 specs requring DOM related objects).
 
 Apart from those, the UMDfied amd-utils library now runs and tests on both browser and nodejs.
 

@@ -1,10 +1,10 @@
-The cautious Architect's intro
+*The cautious Architect's intro*
 
 ### A Universal Module Converter
 
-uRequire converts from **AMD* and/or **nodejs** (or their hybrid) module format to **UMD**, to **pure AMD/nodejs** or a **combined** .js that runs everywhere.
+uRequire converts from **AMD** and/or **nodejs** module formats (or a hybrid) to either **UMD**, to **pure AMD/nodejs** or a [**combined**](combined-template) .js that runs everywhere.
 
-The future aim of uRequire is to provide conversion TO and FROM *ANY* JavaScript module systems such as Harmony and simplify the authoring of code that is written in *anything* and runs *everywhere*.
+uRequire has built in support for **coffeescript**, **Livescript**, **coco** & **iced-coffeescript** (and its [trivial to add others](resourceconverters.coffee#what-is-a-resourceconverter)). It aims to simplify the authoring of code written in *anything* to run *everywhere*. Harmony modules will be added when mainstream parser support becomes available.
 
 uRequire is using a [flexible template](https://github.com/anodynos/uRequire/tree/master/source/code/templates/ModuleGeneratorTemplates.coffee) system written in pure Coffeescript, that can do wonders, albeit simple. An average CS coder would need <30 minutes for a 10 liner template like ['nodejs'](https://github.com/anodynos/uRequire/tree/6d04decd63e/source/code/templates/ModuleGeneratorTemplates.coffee#L146-161).
 

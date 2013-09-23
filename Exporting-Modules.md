@@ -20,7 +20,7 @@ Or use an array :
 
 in case you want many global vars.
 
-These globals be created as keys on 'root' (eg `window` on browsers), with the module as the value (possibly overwriting existing keys).
+These globals be created as keys on 'root' (eg `window` on browsers, 'global' on nodejs), with the module as the value (possibly overwriting existing keys).
 
 ### Generated `noConflict` functionality
 

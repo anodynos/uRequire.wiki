@@ -1,6 +1,45 @@
-# 0.5.0 - Latest release
+# 0.6.0 - (2013-09-24) - Latest release 
 
-A revamp of `bundle: resources` & [Resource Converters](ResourceConverters.coffee) - they are much more usefull and stable as an in-memory conversion pipeline.
+* Module dependencies / factory extraction : 
+
+ * new: esprima / Mozilla Parser AST is used for module information extraction. All functionality of ModuleManipulator/seekr is moved to Module, which is hugely refactored and improved.
+ 
+ * new: Module has `replaceCode`, `beforeBody`, `afterBody`, `injectDeps`, `replaceDep` etc that alter the AST / dependencies (used in `isBeforeTemplate` ResourceConverters).
+
+* ResourceConverters (`bundle.resources`): 
+
+    * **Breaking from 0.4/0.5 ** The value of `this` in `convert()` is the RC instance, not the Resource/Module instance (which is passed as the 1st -and only- argument).
+    
+    * new: `isBeforeTemplate` '+' flag, passing a Module with extracted dependencies information and AST manipulation facilities, just BEFORE the template rendering.
+
+    * new: search function can accept an Array or Function spec, returning a materialized and registered RC.
+
+    * fixed: watching bug in refreshing `dstFilename` to `srcFilename` on touch.
+
+* UMD/nodejs templates:    
+
+    * fixed: 'module', 'export' being `require`d from nodejs instead of referenced.
+    
+    * fixed: #22 & #8, #5 due to coffee-* helpers outside `define()` not taken into account.
+
+* 'combined' template has many new features, optimizations & bug fixes:  
+
+    * new: structure for globals/dependency injections, saving from having `dependencies.exports.bundle` injected in each Module. Exported deps are available in the closure enclosing the modules, reducing size. 
+
+    * new: AMD preDefineIFI statements are merged, saving space: the `combined.js` has only a single `__extends`, `__slice` etc from coffeescript, coco, Livescript etc, when AMD is used on source Modules in which case where the coffee-* compilers place these generated helpers outside the `define()`. Before 0.6, this was preventing using [AMD with coffee](https://github.com/anodynos/uRequire/issues/8) or [Livescript](https://github.com/anodynos/uRequire/issues/22) etc) because that code outside define() was not read. Now these helpers are merged into one to save space on the final `combined.js`!
+
+    * fixed: factory() was a leak to global cause var was missing.
+
+    * new: factory is passed globals as params
+
+
+* Various:
+
+    * Many refactorings, bug fixes and improvements on NodeRequirer, Module, Bundle, AlmondTemplates, watching, error handling, reporting, partial building, Dependency resolution, @property is gone (was error prone), using CalcCachedProperties from uBerscore 0.13 & more.
+
+# 0.5.0 - (2013-08-10)
+
+A revamp of `bundle: resources` & [Resource Converters](ResourceConverters.coffee) - they are much more useful and stable as an in-memory conversion pipeline.
 
 **Breaking from 0.4.2 in ResourceConverter declarations :**
 
@@ -16,21 +55,21 @@ A revamp of `bundle: resources` & [Resource Converters](ResourceConverters.coffe
 
  - Can search for registered RCs by name on `bundle:resources`, either as a plain string or a function that has the search function as its context (this).
 
-# 0.4.2
+# 0.4.2 - (2013-07-07)
 
-Just bug fixing
+Just bug fixing 
 
 * `bundle.copy` where it belongs, working with arrayizePusher.
 
 * dependencies bindings (eg `dependencies.exports.bundle`) derivation is much more robust.
 
-# 0.4.1
+# 0.4.1 - (2013-07-01)
 
 * `bundle.resources` converters now have an `isAfterTemplate` field - allows you to run code transformations either BEFORE (default) or after template has been applied to each Module.
 
 * Bug fixing & improved documentation.
 
-# 0.4.0
+# 0.4.0 - (2013-06-28)
 
 `Watch`ing of builds is now an option:
 
@@ -59,7 +98,7 @@ More refactoring:
 
 # 0.3.0
 
-v0.3.0 was never released, only got to beta2 (but gave way to 0.4 :-)
+v0.3.0 was never released, but gave way to 0.4 :-)
 
 Huge code revamp, can easily be used by other libraries (check `urequireCMD.coffee` & [grunt-urequire](https://github.com/aearly/grunt-urequire)).
 
@@ -69,7 +108,7 @@ Improved debugging / warning / informational handling and output.
 
 Configuration file with derivation appears.
 
-# 0.2
+# 0.2 
 
 Refactoring, code documentation, more spec tests, plan for incorporating future functionality.
 
