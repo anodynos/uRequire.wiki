@@ -1,4 +1,8 @@
-# 0.6.0 - (2013-09-24) - Latest release 
+# 0.6.1 - (2013-09-26) - Latest release
+
+ * formally enabling & documenting `build.out`, as alternative to default `resource.save()`
+
+# 0.6.0
 
 * Module dependencies / factory extraction : 
 
