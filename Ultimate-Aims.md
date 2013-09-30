@@ -50,5 +50,15 @@ Finally, you can deploy your code in one step to run either on node or browser a
 
 uRequire empowers a form of *declarative feature injection* for modules.
 
+### Resource Conversion
 
+uRequire has a unique in-memory resource conversion workflow / assets pipeline engine, that allows you to convert from any resource to any other, using an expressive, small and extensible declaration. See more in [Resource Converters](ResourceConverters.coffee).
+
+### Module Manipulation
+
+uRequire gives you the ability within the [ResourceConversion](ResourceConverters.coffee) process to [Manipulate Modules](resourceconverters.coffee#manipulating-modules) before the final template conversion. With this facility you have a chance to
+
+* inject, replace or remove dependencies from your modules.
+
+* inject, replace or remove code fragments from your modules.
 
