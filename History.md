@@ -1,8 +1,16 @@
-# 0.6.1 - (2013-09-26) - Latest release
+# 0.6.2 - (2013-10-01) - Latest release
+
+  * Added preliminary support for `srcMain` on RCs/FileResources.
+
+  * Added working RC examples for `srcMain` - `execSync` (sync external processes) & `lessc` (LESS-to-css) - see [External-Processes](ResourceConverters.coffee#External-Processes).
+
+  * Fixed bugs in RC.registry & cloning.
+
+# 0.6.1 - (2013-09-26)
 
  * formally enabling & documenting `build.out`, as alternative to default `resource.save()`
 
-# 0.6.0
+# 0.6.0 - (2013-09-24)
 
 * Module dependencies / factory extraction : 
 
