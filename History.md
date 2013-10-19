@@ -1,4 +1,8 @@
-# 0.6.2 - (2013-10-01) - Latest release
+# 0.6.3 - (2013-10-19) - Latest release
+
+  * Added [`build.bare`](masterdefaultsconfig.coffee#build.bare) & [`build.runtimeInfo`](masterdefaultsconfig.coffee#build.runtimeInfo) flags
+
+# 0.6.2 - (2013-10-01)
 
   * Added preliminary support for `srcMain` on RCs/FileResources.
 
