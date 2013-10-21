@@ -7,12 +7,13 @@ Template *nodejs*-only is not really recommended. It converts modules with a *pu
 * Runtime translation of paths like `models/PersonModel` to `../../models/PersonModel`, depending on where it was called from.   You 'll still get build-time translated [bundleRelative paths](flexible-path-conventions#bundlerelative-vs-filerelative-paths), to their nodejs [fileRelative](flexible-path-conventions#bundlerelative-vs-filerelative-paths) equivalent.
 
 * Can't use the asynchronous version of `require(['dep'], function(dep){...})`
+
 * Can't run [requirejs loader plugins](requirejs-loader-plugins), like `text!...` or `json!...`
 
 * There's no [mapping](mappings) of `/`, ie webRootMap etc or using the requirejs.config's `{baseUrl:"...."} or {paths:"lib":"../../lib"}`
 
 Converted modules dont have a dependency on `npm install uRequire` to run, but the whole thing is too restrictive.
-
+UMD
 Neverthelss, if you're not using any of the above features, uRequire is a fine AMD-to-nodejs converter (but misses comments:-(, for now :-).
 
-For a similar even simpler conversion (no path translation), see ['nodefy'](https://github.com/millermedeiros/nodefy).
+**NOTE: ** You can also consider 'UMDplain' template, that has the same limitations as 'nodejs' (with no dependency on urequire), but the modules are ready to execute on both nodejs and Web/AMD.

@@ -1,4 +1,10 @@
-# 0.6.3 - (2013-10-19) - Latest release
+# 0.6.4 - (2013-10-20) - Latest release
+
+  * Added 'UMDplain' template
+
+  * revised root exports in UMD/AMD/nodejs templates
+
+# 0.6.3 - (2013-10-19)
 
   * Added [`build.bare`](masterdefaultsconfig.coffee#build.bare) & [`build.runtimeInfo`](masterdefaultsconfig.coffee#build.runtimeInfo) flags
 

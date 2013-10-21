@@ -71,4 +71,10 @@ The generated files will look similar to this:
 
 Your bundle files are ready to be deployed to Web/RequireJS and to node (by having 'urequire' locally installed via npm).
 
+Use
+```
+urequire UMDplain src -o build
+```
+if you dont want a simpler UMD template that doesn't have 'urequire' dependency on your project for nodejs execution.
+
 Check [Using uRequire](Using-uRequire) for usage details.
