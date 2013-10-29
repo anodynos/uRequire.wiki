@@ -1,4 +1,8 @@
-# 0.6.4 - (2013-10-20) - Latest release
+# 0.6.5 - (2013-10-29) - Latest release
+
+  * Added [`build.useStrict`](masterdefaultsconfig.coffee#build.useStrict) & [`build.globalWindow`](masterdefaultsconfig.coffee#build.globalWindow) flags
+
+# 0.6.4 - (2013-10-20)
 
   * Added 'UMDplain' template
 
