@@ -1,4 +1,10 @@
-# 0.6.5 - (2013-10-29) - Latest release
+# 0.6.6 - (2013-11-08) - Latest release
+
+ * Fixed [`build.globalWindow`](masterdefaultsconfig.coffee#build.globalWindow) is now using the enclosing IFI function to pass `window` or `global`, works well with "use strict" (but not with `build.bare`).
+
+ * Change: nodejs template is `bare:false` by default.
+
+# 0.6.5 - (2013-10-29)
 
   * Added [`build.useStrict`](masterdefaultsconfig.coffee#build.useStrict) & [`build.globalWindow`](masterdefaultsconfig.coffee#build.globalWindow) flags
 
