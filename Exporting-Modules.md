@@ -45,15 +45,20 @@ In future uRequire versions you'll be able to a) pass an 'exclude' array param &
 
 With [`dependencies.exports.bundle` config option](MasterDefaultsConfig.coffee#bundle.dependencies.exports.bundle) you can declare bundle-wide *global-looking* dependencies, that work on Web & nodejs. These are implicitly available in all your modules, without repeating the `require`s.
 
-For example, if you use `['lodash', 'backbone', 'myLib', ...]` in all your bundle modules, just use a `dependencies.exports.bundle: ['lodash', 'backbone', 'myLib']` and its saving you from having to require 'em in **every module of your bundle**.
+For example, if you use `['lodash', 'backbone', 'myLib', ...]` in all your bundle modules, just use
+
+    dependencies:
+      exports: bundle: ['lodash', 'backbone', 'myLib']
+
+and its saving you from having to require 'em in **every module of your bundle**.
 
 If you want to have precise control over the variables that hold you exported modules, use this format:
 
-    dependencies.exports.bundle: {
+    dependencies: exports: bundle: {
         'lodash': '_',
         'backbone': 'Backbone',
         'myLib': ['myLib', 'myLibOtherName']
        }
 
-Most times, uRequire can discover the variable names, if its 'define'd even once *(only AMD modules for now due to a parsing defficiency)*.
+Most times, uRequire can discover the variable names, if its 'define'd even once.
 
