@@ -1,4 +1,12 @@
-# 0.6.6 - (2013-11-08) - Latest release
+# v0.6.7 - (2013-11-17) - Latest release
+
+  * build: useStrict, bare, globalWindow, runtimeInfo can be truthy or `filez` spec.
+
+  * template: {combinedFile:'xxx'} works independently of `dstPath`, but each acts as default to the other if missing
+
+  * `optimize` works for all templates, not only 'combined' ('uglify2' only).
+
+# 0.6.6 - (2013-11-08)
 
  * Fixed [`build.globalWindow`](masterdefaultsconfig.coffee#build.globalWindow) is now using the enclosing IFI function to pass `window` or `global`, works well with "use strict" (but not with `build.bare`).
 
