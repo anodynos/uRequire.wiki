@@ -1,10 +1,23 @@
+## Why use Module Loaders?
+
+Cause in modern single-page apps, you're not receiving just a data REST, but also executable code.
+
+You want a dynamic code loading mechanism.
+
+You want to follow standards and the available tools.
+
+Either your app is on browser, mobile or even nodejs.
+Run single page Apps with truly dynamic code loading.
+
 ## What exactly is the problem with AMD running on web / node as it is ? Why not use RequireJS / amdefine on node ?
 
 There are various problems with modules in the current era.
 
 Yes, RequireJS [can be be used on node](http://requirejs.org/docs/node.html). Installed as a local package via npm its a large 600kb dependency, but that is not the problem.
 
-* RequireJS on node is strict on dependencies declarations on node, just like on web execution: if you ommit declaring a dependency on the dependency array `define(['dep']...)`, it [will fail when you require('dep')](https://github.com/jrburke/requirejs/issues/467) on the body (on node it actually returns 'undefined'). Also, if you forget to list 'require' as your first dependency, you'll unleash hell: it'll work in some cases and some paths, not in others. This is all expected, due to the 'strictness' of the AMD standard. Hence, even this is not really the problem, just a caveat.
+* RequireJS on node is strict on dependencies declarations on node, just like on web execution: if you ommit declaring a dependency on the dependency array `define(['dep']...)`, it [will fail when you require('dep')](https://github.com/jrburke/requirejs/issues/467) on the body (on node it actually returns 'undefined').
+
+  Also, if you forget to list 'require' as your first dependency, you'll unleash hell: it'll work in some cases and some paths, not in others. This is all expected, due to the 'strictness' of the AMD standard. Hence, even this is not really the problem, just a caveat.
 
 * The real problem stems from the need to load your AMD-defined modules via RequireJs special 'adapter' (loader). Taken from its documentation :
 

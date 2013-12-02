@@ -20,7 +20,9 @@ Or use an array :
 
 in case you want many global vars.
 
-These globals be created as keys on 'root' (eg `window` on browsers, 'global' on nodejs), with the module as the value (possibly overwriting existing keys).
+These globals be created as keys on 'root' (eg `window` on browsers, `global` on nodejs), with the module as the value (possibly overwriting existing keys).
+
+Alternativelly, if you dont want to *pollute* your modules with `export`ing info, you can handle it in the [config](MasterDefaultsConfig.coffee), in the [`bundle.dependencies.exports.root`](MasterDefaultsConfig.coffee#bundle.dependencies.exports.root) key.
 
 ### Generated `noConflict` functionality
 

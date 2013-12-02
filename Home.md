@@ -1,15 +1,22 @@
-> Welcome to the home of **uRequire**, the JavaScript Universal Module Converter
+> Welcome to the home of **uRequire**, the JavaScript Universal Module & Resources Converter
 
 This documentation is best viewed at [urequire.org](http://urequire.org)
 
-Latest Version: **0.6.0**
+Latest Version: **0.6.8**
 
 ## Introduction
 * [[Quick Introduction]]
 * [[Ultimate Aims]]
 * [[Features]]
 * [[Installing uRequire]]
-* [[Deployment]]
+
+## Using & Configuration
+* [[Using uRequire]]
+* [[MasterDefaultsConfig.coffee]]
+* [[ResourceConverters.coffee]]
+* [[Types and Derive]]
+* [[Tags Legend]]
+* [[CLI Options]]
 
 ## Module Authoring
 * [[Universal Module Format]]
@@ -20,12 +27,7 @@ Latest Version: **0.6.0**
 * [[Mappings]]
 * [[RequireJS Loader Plugins]]
 * [[Authoring Notes and Warnings]]
-
-## Using & Configuration
-* [[Using uRequire]]
-* [[CLI Options]]
-* [[MasterDefaultsConfig.coffee]]
-* [[ResourceConverters.coffee]]
+* [[Deployment]]
 
 ## Conversion Templates
 * [[UMD Template]]

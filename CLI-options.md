@@ -1,9 +1,6 @@
 The simplest was to use uRequire is its CLI, running `$ urequire ...` (with `npm install -g`).
 
 ```
-$ urequire -VERSION
-0.4.3
-
 $ urequire -h
 
   Usage: urequire [options] [command]
@@ -11,6 +8,7 @@ $ urequire -h
   Commands:
 
     UMD <path>             Converts all modules in <path> using 'UMD' template.
+    UMDplain <path>        Converts all modules in <path> using 'UMDplain' template.
     AMD <path>             Converts all modules in <path> using 'AMD' template.
     nodejs <path>          Converts all modules in <path> using 'nodejs' template.
     combined <path>        Converts all modules in <path> using 'combined' template.
@@ -32,11 +30,12 @@ $ urequire -h
     -O, --optimize                 Pass through uglify2 while saving/optimizing - currently works only for `combined` template, using r.js/almond.
     -C, --continue                 Dont bail out while processing (module processing/conversion errors)
     -w, --watch                    Watch for file changes in `bundle.path` & reprocess them. Note: new dirs are ignored
+    -b, --bare                     Don't enclose AMD/UMD modules in Immediately Invoked Function Expression (safety wraper).
     -f, --filez                    NOT IMPLEMENTED (in CLI - use a config file or grunt-urequire). Process only modules/files in filters - comma seprated list/Array of Strings or Regexp's
     -j, --jsonOnly                 NOT IMPLEMENTED. Output everything on stdout using json only. Usefull if you are building build tools
     -e, --verifyExternals          NOT IMPLEMENTED. Verify external dependencies exist on file system.
 
- [urequire/urequireCMD] : Examples:
+  [urequire/urequireCMD] : Examples:
 
   $ urequire UMD path/to/amd/moduleBundle -o umd/moduleBundle
                   or
@@ -81,5 +80,6 @@ Notes:
 
   - configFiles can be written as a .js module, .coffee module, json and much more - see 'butter-require'
 
-  uRequire version 0.4.3
+  uRequire version 0.6.8
+
 ```

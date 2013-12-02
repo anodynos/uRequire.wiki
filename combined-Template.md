@@ -26,9 +26,16 @@ All dependencies/variables declared in config's [bundle.dependencies.exports.bun
 
 In [combined template](combined-template) they are not injected in each module, **to save on size/speed**. Instead, they are available through the combined closure, to save from being `define`/`require` -ed in each module.
 
+
+# Merging Code
+
+With combined template you can greatly reduce the size of the pre-minified code.
+
+Most of this is automated, but you need to bear a few things in mind.
+
 ## Merging pre-define IFI* statements
 
-(* IFI = [Immediate function invocation](http://stackoverflow.com/questions/939386/immediate-function-invocation-syntax))
+(* IFI = [Immediate function invocation](http://stackoverflow.com/questions/939386/immediate-function-invocation-syntax) also known as Immediately Invoked Function Expression (IIFE))
 
 When a Module is written in a *coffeescript family language* (Livescript, coco, iced etc) and is using the AMD `define()` format, all generated code like `__extends`, `__slice` or `__curry$` goes outside the `define()` when compiled. For example:
 
@@ -49,5 +56,10 @@ These generated code fragments are normally present in each module that uses the
 
 The combined template in uRequire >= v0.6 recognises any pre-define IFI statement/declaration and merges them in one place, available through the closure for the whole combined bundle. **This again saves on size/speed**.
 
-Make sure you author in AMD & compile without `--bare` (or compile with uRequire's resource internal [Resource Converters](ResourceConverters.coffee)) to take advantage of this. Also you should never use AMD with --bare, cause without IFI the statements before `define()` are ignored.
+Make sure you author in AMD & compile without `--bare` (or simply dont compile you .coffee and let uRequire's resource internal [Resource Converters](ResourceConverters.coffee)) to take advantage of this.
 
+## User defined common & merged code
+
+First check [bundle.commonCode](masterdefaultsconfig.coffee#bundle.commonCode), on how to inject common code in all you modules, but then are written only once on the `combined.js`.
+
+Then check [module.mergedCode](ResourceConverters.coffee#module.mergedCode) which is similar, but can selectively omit injection in some files & require a [ResourceConverter](ResourceConverteres.coffee).

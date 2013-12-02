@@ -19,17 +19,10 @@ or in the CommonJs/nodejs format:
 ```js
 var dep1 = require('dep1');
 var dep2 = require('dep2');
+
 // do stuff with dep1, dep2
 module.exports = {my: 'module'}
 ```
-
-```coffeescript
-var dep1 = require 'dep1'
-var dep2 = require 'dep2'
-
-module.exports = {my: 'module'}
-```
-
 or a *relaxed** combination of both:
 
 ```js

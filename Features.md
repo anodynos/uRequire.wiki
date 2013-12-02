@@ -18,7 +18,8 @@
 
 * Declaratively generates the boilerplate for [`rootExports`](exporting-modules#simplified-rootexports) (global variables to export, eg '_', '$' etc), from a simple declarative setting, on any module. Additionally [`noConflict()`](exporting-modules#generated-noconflict-functionality.) boilerplate code can be produced on any module, again declarativelly.
 
-## Deployment 
+## Deployment
+
 * Checks your dependencies are valid at build time, so they work right at run time. It identifies dependencies within bundle boundaries and whether those exist. It also identifies and works with ['globals', 'externals', 'webRootMap', 'requireJS baseUrl/paths'](mappings) etc. In future versions uRequire will check their validity/existence, before deploying.
 
 * Use [requireJs loader plugins](requirejs-loader-plugins) everywhere, Web or nodejs.
