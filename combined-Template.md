@@ -52,11 +52,15 @@ define [.., ..], (.., ..)->
 }());
 ```
 
-These generated code fragments are normally present in each module that uses them, wasting space.  
+These generated code fragments are present in each module that uses them, wasting space:  you 'll end up with delivered code that has many duplicate code, especially in coffee-* derivatives with complex generated code like iced or livescript.
 
 The combined template in uRequire >= v0.6 recognises any pre-define IFI statement/declaration and merges them in one place, available through the closure for the whole combined bundle. **This again saves on size/speed**.
 
-Make sure you author in AMD & compile without `--bare` (or simply dont compile you .coffee and let uRequire's resource internal [Resource Converters](ResourceConverters.coffee)) to take advantage of this.
+Ro take advantage of this:
+
+* Just author in AMD & compile without `--bare` (or dont compile your .coffee, let uRequire do it)
+
+* Use this super simple RC that wraps you node-js module and **turns them into AMD BEFORE being compiled** from .coffee to .js [Resource Converters](ResourceConverters.coffee#some-coffeescript-define-and-merge).
 
 ## User defined common & merged code
 

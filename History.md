@@ -1,4 +1,33 @@
-# v0.6.8 - (2013-12-02) - Latest release
+#v0.6.9 (2013-12-07) - Latest release
+
+ResourceConverters:
+ * `ResourceConverters.filez` default = /./
+ * `enabled`, default true
+ * added wrapCoffeeDefineCommonJS RC, `enabled: false`
+
+CHANGE: `bundle.dependencies: node`
+   * module / Dependency with isNode problem
+   * @type 'arrayizeConcat'
+
+NEW: `bundle.dependencies.locals` as depsVars type
+
+NEW: `build.isInjectExportsModule: true`
+ * 'solves' circular dependencies on AMD
+
+* useStrict works properly per module or per template / `booleanOrFilespecs`
+
+Refactoring / bug fixing
+
+* Dependencies type & isXXX
+* templates:
+  * rootExportsNoConflict returnModule param
+  * removed ';' from end, templated-module might be reused
+* FIXED: useStrict undefined semantics on rjs
+* FIXED: better error / stack handling
+* FIXED: depsReporter _.pad
+* FIXED: nodeOnlyDep -> _.slugify excludedDep
+
+# v0.6.8 - (2013-12-02)
 
 This release has many improvements, despite the 0.0.1 increase :-)
 Not touching 0.7 issues yet, but workings are important towards 0.7 & 1.0 :-)
