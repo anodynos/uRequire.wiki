@@ -1,4 +1,18 @@
-#v0.6.9 (2013-12-07) - Latest release
+#v0.6.10 (2013-12-20) - Latest release
+
+* IMPROVED: Module::replaceDep works with partial/translation, minimatch, regexp, callback fix #41
+
+* NEW: `build.clean` works for all templates fix #44
+
+* NEW: `build.dummyParams` option
+
+* IMPROVED: less verbose errors/debug messages
+
+* IMPROVED: banner on combined works always (independently of requirejs.optimize)
+
+* IMPROVED: adding function callback for derivation (arrayConcat etc) & always pssing a `_.clone` parent
+
+#v0.6.9 (2013-12-07)
 
 ResourceConverters:
  * `ResourceConverters.filez` default = /./
