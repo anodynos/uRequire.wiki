@@ -1,4 +1,28 @@
-#v0.6.10 (2013-12-20) - Latest release
+#v0.6.13 (2014-02-27) - Latest release
+
+* build.noLoaderUMD & build.warnNoLoaderUMD: fixes #53
+
+* fixed: 1st AMD dep would be included even if no params where present
+
+#0.6.12 (2013-02-20)
+
+* fixed: #50 nodejs template missing 'var' in deps
+
+#0.6.11 (2013-02-05)
+
+  * Mainly internals / configs fixes
+
+  * _.flatten configs on new BunlderBuilder
+
+  * resources: resources: '|': 'arrayizeConcat' (properly)
+
+  * blendConfigs: withMaster
+
+  * lazily export urequire (fixes circular deps)
+
+  * exportsRoot variables can be non-var symbols (_.underscored)
+
+#v0.6.10 (2013-12-20)
 
 * IMPROVED: Module::replaceDep works with partial/translation, minimatch, regexp, callback fix #41
 
