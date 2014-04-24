@@ -1,4 +1,8 @@
-#v0.6.13 (2014-02-27) - Latest release
+#v0.6.14 (2014-04-24) - Latest release
+
+* NEW: combined template allows `moduleName` (default is to define anonymously)
+
+#v0.6.13 (2014-02-27)
 
 * build.noLoaderUMD & build.warnNoLoaderUMD: fixes #53
 

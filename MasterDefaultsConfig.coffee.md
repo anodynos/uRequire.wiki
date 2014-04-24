@@ -296,37 +296,41 @@ Using `bundle.dependencies.node` has the same effect as the `node!` fake plugin,
           'console', 'freelist', 'sys', 'constants' # 'module' conflicts with dep.isSystem
         ]
 
-### bundle.dependencies.local
+### bundle.dependencies.locals
 
-Declare your local packages, like 'lodash' or 'when' that are installed either in npm (i.e `/node_modules`), bower (i.e `/bower_components`) or vanilla (eg `/vendor`).
+Declare your local packages, like `'lodash'` or `'when'` that are installed either on npm (i.e `/node_modules`), bower (i.e `/bower_components`) or vanilla (eg `/vendor`). Local deps are NOT considered part of the bundle, hence they are not reported as _"Bundle-looking dependencies not found in bundle"_.
 
-@optional unless:
+All deps that have no nested path (i.e no `'/'`) and are not in the bundle's path (eg `'someDepNotInBundle'`) are considered as local automatically. **The only reason you would need to declare a dep as local is :**
 
- * you use something like `require('when/node/function')` and 'when' is reported as `notFoundInBundle`, so you list `when` in `locals`. (or @todo NOT IMPLEMENTED infered from `package.json / bower.json`).
+ * you use something like `require('when/node/function')` and it's reported as _"Bundle-looking dependencies not found in bundle"_, but it shouldn't be. So you list `when` in `locals` and everything that falls below `'when/**/*'` is also considered local (@todo it could be inferred from `package.json / bower.json` etc).
 
- * (@todo: inlining NOT IMPLEMENTED yet) you want to override the paths infered from `bower.json/package.json` for `lodash` and also inline 'lodash' in a combined build
+ * (@todo: inlining NOT IMPLEMENTED yet) you want to override the paths infered from `bower.json/package.json` for `lodash` and also inline `'lodash'` in a combined build.
 
-@todo partially implemented
+@optional
+
+@todo experimental / partially implemented (especially for AMD's loading mechanism that doesn't understand the CommonJS semantics of `'when/node/function'`).
 
 @stability 1
 
-@example `local: ['when']`
+@example `locals: ['when']` or `locals: {'when': '../node_modules/when'}`
 
 @type :
 
- * Array<String>, eg ['when', 'backbone', 'lodash']
+ * Array<String>, eg ['when', 'backbone', 'lodash']. **Declare only the first path part of you local-only deps, eg `'when'`, instead of `'when/node/function'`**
 
- * @todo: NOT IMPLEMENTED yet: depsVars where keys are dependencies and the value(s) are the paths when the dependency 'main' can be found.
-   eg
+ * [depsVars](types-and-derive#depsVars) type where
+
+   * keys are the first part of local deps
+
+   * value(s) are the paths when the dependency 'main' can be found. eg
     ```
      {
-      'when': "./node_modules/when'
-      'backbone'
-      'lodash'
+      'when': "./node_modules/when"
+      'backbone': "./node_modules/backbone"
+      'lodash': "./node_modules/lodash"
      }
     ```
-
-You dont need to provide the paths, if you dont indend to inline them in a [combined template](combined-template).
+    @todo: NOT IMPLEMENTED yet: the paths are not taken into consideration (and not needed anyway if you don't indent to inline them in a [combined template](combined-template)).
 
 @todo infer locals AND their paths from package.json, bower.json etc
 
@@ -556,24 +560,29 @@ Output on the same directory as the _source_ [`bundle.path`](MasterDefaultsConfi
 
 The **template** to use to either convert:
 
-  * each module file, to a new format like `'UMD'`, `'nodejs'`, `'AMD'` etc
+  * each module file, to a new format like `'UMD'`, `'UMDPlain'`, `'nodejs'`, `'AMD'` etc
 
   * all modules files into one `combined.js` file, using the special ['combined' template](combined-template) that actually drives an r.js/almond conversion.
 
 @type
 
-  * The simple usage, just the name of the template as a string in [Build.templates](https://github.com/anodynos/uRequire/blob/master/source/code/process/Build.coffee) = ['UMD', 'UMDplain', 'AMD', 'nodejs', 'combined']
+  * The simple usage, just the **name of the template** as a string in [Build.templates](https://github.com/anodynos/uRequire/blob/master/source/code/process/Build.coffee) = ['UMD', 'UMDplain', 'AMD', 'nodejs', 'combined']
 
   * An options hash such as :
 
 ```
 template: {
-   # the String name of the template
+   # the String **name of the template**
    name: 'combined'
 
    # for the 'combined' template only, you can declare the `combinedFile`,
    # if its different (or instead of) [`build.dstPath`](#build.dstPath).
    combinedFile: 'build/someOtherPath/combinedModulesFilename.js'
+
+   # By default, when AMD is present, 'combined' template calls `define()` that registers your (main) module **anonymously** - you can define it with a [moduleName](http://www.requirejs.org/docs/api.html#modulename) eg `moduleName: "foo/title"` here.
+   # Its useful when you want to 'inject' it inside some other hierarchy (than what its dstPath implicitly defines it as), eg you want to have `'foo/bar' as a separate package `foo_bar.js` but correctly register its self on your dependency tree.
+   # You can even load such combined file with moduleName via plain script eg `<script src='foo_bar.js'>`, without RequireJS throwing `Error: Mismatched anonymous define()` and then `require(['foo/bar', function(foo_bar){ foo_bar.doStuff()})`.
+   moduleName: 'foo/bar'
 
    # Adds the **String** banner at the top of your `bundle.main` file, or the top of the combined file.
    # @note as of v0.6.10, it works independently of rjs optimizer, so you can `rjs: preserveLicenseComments: false` to strip all other banner but yours (but watch out for license deprivation).
@@ -606,13 +615,15 @@ Adds `__isAMD`, `__isNode` & `__isWeb` variables to your modules, so you can eas
 
 For example they can be used to select a different execution branch, depending on where the module is executing. Make sure to add modules that are nodejs-only to [`bundle.dependencies.node`](#bundle.dependencies.node) so they aren't loaded in AMD (i.e not added to `define()` dependency array).
 
+See a Q&A / tutorial on how this helps nodejs/browser cross development at [stackoverflow.com](http://stackoverflow.com/questions/22512486/nodejs-browser-cross-development).
+
 @note ['combined' template](combined-template) always has these variables available on the enclosing function cause it needs them!
 
 @type [booleanOrFilespecs](types-and-derive#booleanOrFilespecs)
 
 @derive [arraysConcatOrOverwrite](types-and-derive#arraysConcatOrOverwrite)
 
-@example `runtimeInfo: ['index.js', 'libs/**/*']`
+@example `runtimeInfo: ['index', 'libs/**/*']`
 
       runtimeInfo: true
 
