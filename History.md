@@ -1,6 +1,6 @@
 #v0.6.14 (2014-04-24) - Latest release
 
-* NEW: combined template allows `moduleName` (default is to define anonymously)
+* NEW: [combined template allows `moduleName` (default is to define anonymously)](masterdefaultsconfig.coffee#build.template)
 
 #v0.6.13 (2014-02-27)
 
