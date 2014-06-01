@@ -1,4 +1,10 @@
-#v0.6.14 (2014-04-24) - Latest release
+#v0.6.15 (2014-04-29) - Latest release
+
+* FIXED: AMD params with no/empty deps array was missintepreted fix #56 
+
+* FIXED: AMD deps with no params not loading on nodejs template (module.nodeDeps was lacking + template ommited)
+
+#v0.6.14 (2014-04-24) 
 
 * NEW: [combined template allows `moduleName` (default is to define anonymously)](masterdefaultsconfig.coffee#build.template)
 
