@@ -1,4 +1,20 @@
-#v0.6.15 (2014-04-29) - Latest release
+#v0.6.19 (2014-08-04) - Latest release
+
+* `require('./some/dirName')` is converted to `require('./some/dirName/index')` so it works on AMD / UMD
+
+#v0.6.18 (2014-06-02)
+
+* updating outdated deps (except gaze@v0.5.x)
+
+* travis tests only for node@v0.10
+
+* ignoring "raw" in [esprima.parse / AST](http://esprima.org/doc/index.html) v1.x
+
+#v0.6.16 & v0.6.17 
+
+* Discarded / unreleased 
+
+#v0.6.15 (2014-04-29) 
 
 * FIXED: AMD params with no/empty deps array was missintepreted fix #56 
 

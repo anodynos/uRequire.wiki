@@ -14,3 +14,4 @@
 
 * Comments are ignored, its the parser used - for other possible parsing limitations consult [esprima](esprima.org).
 
+* You can use the nodejs `require('./some/dirName')` that is converted to `require('./some/dirName/index')` so it works on AMD / UMD. It needs `'index.js'` (or `'index.coffee'`, `'index.iced'` etc) to be present inside `'./some/dirName/'` directory.  
