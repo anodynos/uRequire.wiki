@@ -1,4 +1,12 @@
-The simplest was to use uRequire is its CLI, running `$ urequire ...` (with `npm install -g`).
+The simplest was to use uRequire is its CLI, running `$ urequire ...`.
+
+
+uRequire has a command line converter that needs to be called globally:
+
+		`npm install urequire-cli -g`
+
+You will also need the local 'urequire' to your package:
+ 		`npm install urequire`
 
 ```
 $ urequire -h
@@ -18,6 +26,7 @@ $ urequire -h
 
     -h, --help                     output usage information
     -V, --version                  output the version number
+    -B, --ver                      Print urequire-cli & urequire versions.
     -o, --dstPath <dstPath>        Output converted files onto this directory
     -f, --forceOverwriteSources    Overwrite *source* files (-o not needed & ignored)
     -v, --verbose                  Print module processing information
@@ -26,6 +35,7 @@ $ urequire -h
     -r, --webRootMap <webRootMap>  Where to map `/` when running in node. On RequireJS its http-server's root. Can be absolute or relative to bundle. Defaults to bundle.
     -s, --scanAllow                By default, ALL require('') deps appear on []. to prevent RequireJS to scan @ runtime. With --s you can allow `require('')` scan @ runtime, for source modules that have no [] deps (eg nodejs source modules).
     -a, --allNodeRequires          Pre-require all deps on node, even if they arent mapped to parameters, just like in AMD deps []. Preserves same loading order, but a possible slower starting up. They are cached nevertheless, so you might gain speed later.
+    -p, --dummyParams              Add dummy params for deps that have no corresponding param in the AMD define Array.
     -t, --template <template>      Template (AMD, UMD, nodejs), to override a `configFile` setting. Should use ONLY with `config`
     -O, --optimize                 Pass through uglify2 while saving/optimizing - currently works only for `combined` template, using r.js/almond.
     -C, --continue                 Dont bail out while processing (module processing/conversion errors)
@@ -35,7 +45,7 @@ $ urequire -h
     -j, --jsonOnly                 NOT IMPLEMENTED. Output everything on stdout using json only. Usefull if you are building build tools
     -e, --verifyExternals          NOT IMPLEMENTED. Verify external dependencies exist on file system.
 
-  [urequire/urequireCMD] : Examples:
+  [urequire-cli] : Examples:
 
   $ urequire UMD path/to/amd/moduleBundle -o umd/moduleBundle
                   or
@@ -79,7 +89,5 @@ Notes:
   - Your source can be coffeescript (more will follow) - .coffee files are internally translated to js.
 
   - configFiles can be written as a .js module, .coffee module, json and much more - see 'butter-require'
-
-  uRequire version 0.6.8
-
+  [urequire-cli] : urequire-cli v0.7.1, uRequire v0.6.20
 ```

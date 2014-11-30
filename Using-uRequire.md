@@ -1,7 +1,8 @@
 ## Simple old CLI
 
-uRequire can be used in its simplest form via the CLI, running `$ urequire ...` (with `npm install -g`). See the [CLI-options](CLI-options).
+uRequire can be used in its simplest form via the CLI, running `$ urequire ...` (with `npm install urequire-cli -g`). See the [CLI-options](CLI-options).
 
+**Note: You will need a local `urequire` package, i.e `npm install urequire --save-dev`.
 
 As a simple CLI example that converts all modules to UMD, you should execute:
 
@@ -22,7 +23,7 @@ A config file is ususally a node module that exports the `config` object. It can
 An example:
 
     # myConfig.coffee
-    module.exports =
+    module.exports = {
       main: 'MainModule'
       path: './source/code'
       filez: ['**/*.*', '!**/draft/*.*']
@@ -30,6 +31,7 @@ An example:
       dstPath: './build/dist/uberscore-dev.js'
       optimize: true
       debugLevel: 20
+    }
 
 CLI options can also be passed, having precedence over all config files. In general uRequire config files are much more powerful and versatile than plain CLI options - see [MasterDefaultsConfig.coffee](MasterDefaultsConfig.coffee)
 

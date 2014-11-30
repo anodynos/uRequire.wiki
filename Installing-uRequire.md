@@ -2,9 +2,12 @@
 
 uRequire has a command line converter that needs to be called globally:
 
-		`npm install urequire -g`
+		`npm install urequire-cli -g`
 
-You 'll also need a local dependency of `'urequire'` for your modules-to-become-UMD, when those are running on node, so install locally also `npm install urequire` or add to your package.json.
+You 'll also need a local dependency of `'urequire'`:
+a) `urequire-cli` just loads the local `urequire` package.
+b) For your modules-to-become-UMD with the `UMD` template (when those are running on node, not used in `UMDplain` template)
+So do a `npm install urequire` or add to `package.json`.
 
 This actually gives your UMD modules a proxy to node's native require, allowing proper [paths resolution](flexible-path-conventions), the [asynchronous](asynchronous-require) version of require, [requirejs loader plugins](requirejs-loader-plugins) execution, [mappings](mappings) and better debugging information when things go wrong.
 

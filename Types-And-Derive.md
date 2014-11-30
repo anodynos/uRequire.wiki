@@ -1,4 +1,3 @@
-
 # Types
 
 A description of valid reoccurring type(s) and their behavior.
@@ -7,7 +6,7 @@ For somewhat complex types, there is a flexibility of values you can use as ther
 
 ## `filespecs`
 
-Filename specifications (or simply filenames), expressed in either:
+Filename specifications (or simply filenames), expressed in ['umatch'](https://github.com/anodynos/umatch). In short it can be:
 
   * `String` in *gruntjs*'s expand minimatch format (eg `'**/*.coffee'`) and its exclusion cousin (eg `'!**/DRAFT*.*'`)
 
@@ -30,6 +29,7 @@ Filename specifications (or simply filenames), expressed in either:
    ```
    [ ..., ['AllowMe*.*', '!', function(f){ return f === 'excludeMe.js' }, [.., []], ...], ...]
    ```
+@see uses ['umatch'](https://github.com/anodynos/umatch)
 
 @example
 
@@ -48,7 +48,7 @@ bundle: {
 
 Defines one or more **dependencies** (i.e **Modules** or other **Resource**s), that each is bound to one or more identifiers (i.e variable or property names).
 
-Its used in many places (like injecting deps in [`bundle.dependencies.exports.bundle`](#bundle.dependencies.exports.bundle)) and [is often useful](#Binding-deps-and-vars-is-required).
+Its used in many places (like injecting deps in [`bundle.dependencies.imports`](#bundle.dependencies.imports)) and [is often useful](#Binding-deps-and-vars-is-required).
 
 ### Formal `depsVars` type
 
@@ -85,7 +85,7 @@ The `depsVars` type has *shortcuts*:
 
 ### Binding deps and vars is required
 
-* *when injecting dependencies*, eg exporting declarativelly through [`bundle.dependencies.exports.bundle`](#bundle.dependencies.exports.bundle) eg 'lodash', bind '_' as the var to access the module in the code.
+* *when injecting dependencies*, eg exporting declarativelly through [`bundle.dependencies.imports`](#bundle.dependencies.imports) eg 'lodash', bind '_' as the var to access the module in the code.
 
 * **when converting** through ['combined' template](combined-template). Local dependencies (like `'underscore'` or `'jquery'`) are not part of the `combined.js` file.
   At run time, when running on the module-less **Web** side as a `combined.js` via a simple `<script/>`, the uRequire generated code *will only know how to grab* the dependency using the binding `$` from the *global* object (i.e `window`).
@@ -113,25 +113,38 @@ _____
 
 
 
-# Deriving Behaviors
+# Deriving & Behaviors
 
-A config can **inherit** the values of a parent config, in other words it can be **derived** from it. Its similar notion of a children or subclass *overrides* a parent class in classical OO (but better).
+A config can can be **derived** from one or more **parent** configs. Its a similar notion to classical OO Inheritance, where a subclass *overrides*
+the values of a superclass, but better.
 
-Ultimately all configs are derived (inherit) from `MasterDefaultsConfig` (this file) which holds all default *parent* values.
+Ultimately all configs are derived (inherit) from [`MasterDefaultsConfig`](MasterDefaultsConfig) which holds all default *parent* values.
 
-## Deeper Behavior
+Derivation is more flexible than simple OO inheritance (or any `_.extend` like function) for two main reasons :
 
-Derivation is more flexible that simple OO inheritance or `_.extend` :
+### Deeper
 
-  * It inherits deeply all keys, i.e `{a: {b1:11, b2:12}}` --derive--> `{a: {b1:1, b3:3}}` gives `{a: {b1:11, b2:12, b3:3}}`, something like or `__.deepExtend`
+Keys of the config are not flat - derivation goes deeply in paths of keys, i.e `{a: {b1:11, b2:12}}` --derive--> `{a: {b1:1, b3:3}}` gives `{a: {b1:11, b2:12, b3:3}}`, something like or `_.deepExtend`.
 
-  * At each key of the deep derivation, there might be a **different behavior** for how to *derive* (or *blend*) with the parent's values - eg [see arrayizeConcat in @derive](types-and-derive#arrayizeConcat).
+### Behavior
+
+Behavior goes longer than depth: when inheriting in OO (or an `_.extend` like function), all overriding child keys simply overwrite (or hide) those on parent(s).
+
+With `derive` of uRequire configs, at each member/key (or keys path, since we have depth), there is a **different behavior** for how to *derive* (or *blend*) with the parent's values of that key.
+
+  For example when a key is supposed to hold an `Array` value with derive type [arrayizeConcat](types-and-derive#arrayizeConcat), the resulting `Array` is the *child's* array `concat`-ed to *parent's*. Also, if the value held is NOT already an `Array` (as it should), then that value becomes the 1st item of an `Array` first, before being concatenated to parent's. In any case, even if there just one config (nort derived by any other), the resulting value is guaranteed to be an `Array`.
+
+### Resulting type / structure
+
+??????
+
+# Derive Types
 
 ## `arrayizeConcat`
 
 Both *parent* and *child* values are considered to be of Array type (or are turned into an Array first with [_B.arrayize](https://github.com/anodynos/uBerscore/blob/master/source/code/collections/array/arrayize.co)).
 
-Then the items on child configs are pushed *after* the ones they inherit (the parent's array, higher up in hieracrchy).The parent is always a shallow clone of the original parent array which remains intact. In v0.6.10 the [child can be a function callback](#Function-callback).
+Then the items on child configs are pushed *after* the ones they inherit (the parent's array, higher up in hierarchy).The parent is always a shallow clone of the original parent array which remains intact. In v0.6.10 the [child can be a function callback](#Function-callback).
 
 For example consider key `bundle.filez` (that has the **arrayizeConcat derive behavior**).
 
@@ -147,15 +160,15 @@ The type for both child and parent values, are either `Array<Anything>` or `Anyt
 
 ### Function callback
 
-The child can also be a Function callback(parentArray), that (always) receives ***a shallow clone of parentArray* and **returns the resulted child array**.
+The child can also be a callback `function(parentArray)`, that receives ***a shallow clone of parentArray*** and **returns the resulted array**.
 
 Example:
 
-* parent config `bundle:{ filez: ['**/*.js', '!DRAFT/*.*']}`
+* *parent* config `bundle:{ filez: ['**/*.js', '!DRAFT/*.*']}`
 
-* child config `bundle: { filez: function(parentArray){ parentArray.unshift('**/*.coffee'); parentArray}`
+* *child* config `bundle: { filez: function(parentArray){ parentArray.unshift('**/*.coffee'); parentArray } }`
 
-* blended config: `bundle: { filez: ['**/*.coffee', '**/*.js', '!DRAFT/*.*'] }`.
+* *derived* config: `bundle: { filez: ['**/*.coffee', '**/*.js', '!DRAFT/*.*'] }`.
 
 This way you can manipulate the inherited array as desired.
 
@@ -163,11 +176,11 @@ This way you can manipulate the inherited array as desired.
 
 To reset the inherited parent array (always in your new child *destination* array), use `[null]` as the 1st item of your child array. For example
 
-* parent config `bundle:filez: ['**/*', '!DRAFT/*.*']`
+* *parent* config `bundle:filez: ['**/*', '!DRAFT/*.*']`
 
-* child config `bundle:filez: [[null], 'vendorOnly/*.*]`
+* *child* config `bundle:filez: [[null], 'vendorOnly/*.*]`
 
-* blended config: `bundle: filez: ['vendorOnly/*.*]`.
+* *derived* config: `bundle: filez: ['vendorOnly/*.*]`.
 
 ## `arrayizeUniqueConcat`
 

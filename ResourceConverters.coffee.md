@@ -320,13 +320,13 @@ or copies them renamed, from `bundle.path` to `build.dstPath` eg
 `['@copyRenamedVendorJs', ['vendorJs/**/*.js'], (r)-> r.copy(undefined, 'renamed_' + e.dstFilename)]`
 
 
-#### `requireUncached()`
+#### `requireClean()`
 
 A utility `function(moduleName)` that is a wrapper to nodejs's `require(moduleName)`, that makes sure the cached module (and its dependencies) is cleared before loading it.
 
 Its useful if you want to load a file (that changed on disk's [`bundle.path`](MasterDefaultsConfig.coffee#build.dstPath)) as a nodejs module. The problem with plain `require` is that nodejs modules are cached and don't reload when file on disk changes.
 
-The instance method is a wrapper to the `BundleFile.requireUncached()` static method, added as instance method for convenience **with `resource.srcRealpath` as the default value** of the `name` argument.
+The instance method is a wrapper to the `BundleFile.requireClean()` static method, added as instance method for convenience **with `resource.srcRealpath` as the default value** of the `name` argument.
 
 Example: see `'teacup'` at [Extra Resource Converters](#Extra-Resource-Converters)
 
@@ -345,7 +345,7 @@ A `FileResource` represents an external file, whose `source` contents we know no
 
  * read their contents our selves
  
- * require them as modules (perhaps with [`requireUncached()`](#requireUncached)) and execute their code to get some result.
+ * require them as modules (perhaps with [`requireClean()`](#requireClean)) and execute their code to get some result.
  
  * spawn external programs to convert them, copy 'em, etc
 
@@ -390,7 +390,10 @@ A `function(filename, content, options)` that saves the contents to the destinat
 
 #### `srcMain`
 
-If a ResourceConverter has an `srcMain`, it is copied to each FileResource matched. The role of `srcMain` is to group all matching `ResourceConverter.filez` together, noting that its the `srcMain` that really needs processing (eg `main.less`). Resources with an `srcMain` can have the same `dstFilename`. It is still in its infancy but look at the [External Processes](#External-Processes) for a working example.
+If a ResourceConverter has an `srcMain`, then its *only* the `srcMain` that really needs processing (eg `main.less`).
+The `srcMain` is copied to each `FileResource` matched and its role can be seen as to group all matching `ResourceConverter.filez` together and be converted as one main destination file, whenever each source file in the gorup changes. Resources with an `srcMain` can have the same `dstFilename` and are best to be kept as FileResource (and not for instance TextResource that reads the text content), since all `import 'otherstyle.less'` happens outside the control of uRequire and it would be pointless.
+
+Since uRequire 0.7.0 ResourceConverter authors don't need to add any special `srcMain` sauce, it works out of the box.
 
 _____
 ### TextResource extends FileResource
@@ -515,7 +518,7 @@ What you can do is:
   }
 ]
 ```
-* make `stuff/myModule` available as an [`bundle.dependencies.exports.bundle`](MasterDefaultsConfig.coffee#bundle.dependencies.exports.bundle), with the `myModule` identifier.
+* make `stuff/myModule` available as an [`bundle.dependencies.imports`](MasterDefaultsConfig.coffee#bundle.dependencies.imports), with the `myModule` identifier.
 
 ```
  dependencies: exports: bundle: { 'stuff/myModule': 'myModule' }
@@ -665,9 +668,9 @@ The deps are are always given in [bundleRelative](Flexible-Path-Conventions#bund
 
 @note: uRequire doesn't enforce that the injected dependency is valid, for example whether it exists in the bundle - but you 'll get an error report in the end.
 
-@note `injectDeps()` is used internally to inject [`dependencies.exports.bundle`](MasterDefaultsConfig.coffee#bundle.dependencies.exports.bundle) (on templates that actually need this injection, i.e all except ['combined'](combined-template)).
+@note `injectDeps()` is used internally to inject [`dependencies.imports`](MasterDefaultsConfig.coffee#bundle.dependencies.imports) (on templates that actually need this injection, i.e all except ['combined'](combined-template)).
 
-@note If you 're injecting a dep in all modules, consider adding to [`dependencies.exports.bundle`](MasterDefaultsConfig.coffee#bundle.dependencies.exports.bundle), to save size/speed on ['combined' template](combined-template).
+@note If you 're injecting a dep in all modules, consider adding to [`dependencies.imports`](MasterDefaultsConfig.coffee#bundle.dependencies.imports), to save size/speed on ['combined' template](combined-template).
 
 #### Other Properties
 
@@ -700,13 +703,13 @@ The code preceding `define` when it is enclosed in an IFI - see [Merging pre-def
 _____
 # Default Resource Converters
 
-The following code [(that is actually part of uRequire's code)](#note:-literate-coffescript), defines the **Default Resource Converters** `'javascript', 'coffee-script', 'LiveScript' & 'coco'` all as `type:'module'` (via '$' flag). They are the default [`bundle.resources`](MasterDefaultsConfig.coffee#bundle.resources):
+The following code [(that is actually part of uRequire's code)](#note:-literate-coffescript), defines the **Default Resource Converters** `'javascript', 'coffee-script', 'livescript' & 'coco'` all as `type:'module'` (via '$' flag). They are the default [`bundle.resources`](MasterDefaultsConfig.coffee#bundle.resources):
 
     defaultResourceConverters = [
 
 ### The formal **Object way** to define a Resource Converter
 
-This is a dummy .js RC, following the [formal RC definition](#Inside-a-Resource-Converter):
+This is a dummy .js RC, following the [formal & boring ResourceConverter definition as an `{}`](#Inside-a-Resource-Converter):
 
         {
           # name - with a '$' flag to denote `type: 'module'`.
@@ -733,214 +736,41 @@ This is a dummy .js RC, following the [formal RC definition](#Inside-a-Resource-
 
           # convert .js | .javascript to .js
           convFilename: (srcFilename)->
-            (require '../paths/upath').changeExt srcFilename, 'js'
+            require('upath').changeExt srcFilename, 'js'
 
           # not needed, we have '$' flag to denote `type: 'module'`
           type: 'module'
-
-          # these are defaults, can be omitted
-          isAfterTemplate: false
-          isTerminal: false
-          isMatchSrcFilename: false
         }
 
 ### The alternative (less verbose) **Array way**
 
-This RC is using an [] instead of {}. Key names of RC are assumed from their posision in the array:
+Thankfully there are better & quicker ways to define a ResourceConverter. The ["coffee-script"](https/github.com/anodynos/urequire-rc-coffee-script) RC is defined as an `[]` instead of `{}` and is much less verbose.
+It is by default loaded as a separate `urequire-rc-coffee-script` node dependency, just referenced here.
 
-        [
-          # `name` & flags as a String at pos 0
-          '$coffee-script'
+        'coffee-script'
 
-          # `descr` at pos 1
-          "Coffeescript compiler, using locally installed 'coffee-script'."
+### The alternative, even shorter `[]` RC way for ["livescript"](https/github.com/anodynos/urequire-rc-livescript).
 
-          # `filez` [] at pos 2
-          [ '**/*.coffee', /.*\.(coffee\.md|litcoffee)$/i]
+Again loaded as `urequire-rc-livescript` node dependency with this reference.
 
-          # `convert` Function at pos 3
-          (m)->
-             # 'coffee-script' must be in 'node_modules',
-             # only if any 'coffee' file matches
-             coffee = require 'coffee-script'
+        'livescript'
 
-             # return converted converted
-             coffee.compile m.converted
+### The shortest way ever, one-liner, no comments converters.
 
-          # `convFilename` Function at pos 4
-          (srcFn)->
+The following two are for ["iced-coffee-script"](https/github.com/anodynos/urequire-rc-iced-coffee-script) & ["coco"](https/github.com/anodynos/urequire-rc-coco).
 
-            # RexExp for all coffeescript extensions
-            coffeeExtensions =   /.*\.(coffee\.md|litcoffee|coffee)$/
+        'iced-coffee-script'
 
-            # retrieve matched extension
-            ext = srcFn.replace coffeeExtensions , "$1"
+This is what the 'coco' RC [actually looks like](https://github.com/anodynos/urequire-rc-coco/blob/master/source/code/urequire-rc-coco.coffee):
 
-            # replace it and return new filename
-            srcFn.replace (new RegExp ext+'$'), 'js'
-        ]
+`['$coco', [ '**/*.co'], ((r)-> require('coco').compile r.converted, @options), '.js']`.
 
-### The alternative, even shorter `[]` way
+As an example, if you wanted to pass some coco `options` (that `_.extend` default options), use this format instead of a plain `'coco'` String:
 
-        [
-          '$LiveScript'
-
-          # if pos 1 is Array, its `filez` (& undefined `descr`)
-          [ '**/*.ls']
-
-          # `convert` Function at pos 2
-          (m)->(require 'LiveScript').compile m.converted
-
-          # if `convFilename` is String starting with '.',
-          # it denotes an extension replacement of `dstFilename`
-          # if `~` flag was used, eg `~.js`, ext replacement
-          # would be applied on `srcFilename`
-          '.js'
-        ]
-
-
-### The shortest way ever, one-liner, no comments converters!
-
-        [ '$iced-coffee-script', [ '**/*.iced'], ((r)-> require('iced-coffee-script').compile r.converted), '.js']
-
-        [ '$coco', [ '**/*.co'], ((r)-> require('coco').compile r.converted), '.js']
-
+        ['coco', {bare: false}]
     ]
 
 How do we get such flexibility with both [] & {} formats? Check [ResourceConverter.coffee](https://github.com/anodynos/uRequire/blob/master/source/code/config/ResourceConverter.coffee)
-
-## Extra Resource Converters
-
-We register some **Extra Resource Converters** on registry with `name` as key.
-
-The registry is populated with all Default and user-defined RCs.
-
-The registry allows to easily **look up, clone, change, reuse or even call functions** of registered RCs.
-
-To save loading & processing time, these RC-specs aren't instantiated as proper RC instances and not added to [bundle.resources](MasterDefaultsConfig.coffee#bundle.resources) until they are retrieved/used in a user's config `bundle.resources`. 
-
-    _ = (_B = require 'uberscore')._
-    l = new _B.Logger 'uRequire/ResourceConverters'
-
-    extraResourceConverters =
-
-      teacup: [
-         '@~teacup'
-         """
-          Renders teacup as nodejs modules (exporting the template function or a `renderable`), to HTML.
-          `FileResource` means the file's source is not read on resource.refresh().
-         """
-         ['**/*.teacup']
-
-         # our `convert()` function is a IIFE
-         # that returns the real `convert` fn.
-         do ->
-            # register extension once, as a node/coffee module
-            require.extensions['.teacup'] = require.extensions['.coffee']
-
-            # our real, IIFE returned `convert()` function
-            (r)->
-              # Clear nodejs caching with `requireUncached` helper
-              # and get the `realpath` of module's location.
-              template = r.requireUncached r.srcRealpath
-
-              # require `teacup` on demand from project's `node_modules`
-              # and return rendered string
-              (require 'teacup').render template
-
-         # starting with '.' is an extension replacement
-         '.html'
-      ]
-
-## External Processes
-
-The `execSync` extra RC is a helper, that can be used as-is or cloned to alter its behavior.
-
-It mainly converts (a changed FileResource) through an **external sync process** that outputs its result on stdout.
-
-There **is a special `srcMain` mode** integrated with uRequire: if there is a property 'srcMain' on this RC, this is the only
-filename that is really processed, instead of the actual changed file. It results to a single file conversion, saved as 'dstFilename'.
-Useful if your want to convert `main.less` only, whenever any of your `./layout/*.less` files change - see below for an example.
-
-Note: this RC uses the 'execSync' npm package, which IS NOT in urequire's dependencies (windows headaches) - add it to your project's.
-
-      # Use an enclosing function to make it lazy,
-      # cause 'execSync' is deliberatelly not in package.json
-      # RC registry takes care of nested functions
-      execSync: -> do->
-
-        # keep these in the closure of the IIFE
-        execSync = require('execSync')
-
-        # return an Array spec, its fine with RC's registry
-        [
-          # a FileResource, as we dont read source - matches srcFilename for safety
-          '@~execSync'
-
-          [] # no filez are matched by this `abstract` RC
-
-          (r)->
-            procFilename =
-              if @srcMain
-                r.bundle.path + '/' + @srcMain
-              else
-                r.srcFilepath
-
-            command =
-              if _.isString @cmd
-                "#{@cmd} #{procFilename}"
-              else
-                if _.isFunction @cmd
-                  @cmd procFilename
-                else
-                  throw """
-                    execSync derived ResourceConverter '#{@name}'
-                    `cmd` is not String or Function. `cmd` = #{@cmd}
-                  """
-
-            l.debug 50, 'execSync.exec: "' + command + '"'
-            result = execSync.exec command
-
-            throw result.stdout if result.code isnt 0
-            result.stdout
-        ]
-
-LESS (via lessc) comes as an example using `execSync` & `srcMain`:
-
-      lessc: ->
-        # lookup 'execSync', clone it and extend it
-        _.extend (@ '@execSync').clone(),
-          # give a unique name
-          name: 'lessc'
-          # filez that participate in this srcMain group
-          filez: 'less/*.*'
-          # the name of the external process - srcMain is simply appended to it
-          cmd: 'lessc'
-          # the filename to be processed once at each build, when any filez change
-          srcMain: 'less/main.less'
-          # the destination file of the group
-          convFilename: 'css/main.css'
-
-Another Example (not part of `extraResourceConverters`):
-
-```
-[
- 'lessc'
-...
- ->
-   _.extend (@ '@execSync').clone(),
-     name: 'lessc-bootstrap'
-     filez: 'less/bootstrap/*.*'
-     # cmd as callback is called with `srcMain`,
-     # resulting to the execSync cmd string.
-     cmd: (filename)-> 'lessc --compress ' + filename
-     srcMain: 'less/bootstrap/bootstrap.less'
-     convFilename: 'lessTocss/bootstrap/bootstrap.css'
-
-...
-]
-```
-
 
 # Finito
 
@@ -948,9 +778,6 @@ Just export default and extra RCs and go grab a cup of coffee!
 
     # used as is by `bundle.resources`
     exports.defaultResourceConverters = defaultResourceConverters
-
-    #registered on `ResourceConverter` registry, instantiated on demand.
-    exports.extraResourceConverters = extraResourceConverters
 
 ## Add some coffeescript `define` and merge
 
