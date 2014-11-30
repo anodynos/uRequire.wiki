@@ -11,6 +11,7 @@ So do a `npm install urequire` or add to `package.json`.
 
 This actually gives your UMD modules a proxy to node's native require, allowing proper [paths resolution](flexible-path-conventions), the [asynchronous](asynchronous-require) version of require, [requirejs loader plugins](requirejs-loader-plugins) execution, [mappings](mappings) and better debugging information when things go wrong.
 
+
 ## Basic Usage
 
 Assuming you have your AMD/node modules in a structure like this
