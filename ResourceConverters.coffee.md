@@ -1,4 +1,4 @@
-**Resource Converters** is a powerful, generic and extendible **in-memory conversions workflow** / **assets pipeline**, that is expressive and flexible to cater for all common conversions needs (eg coffeescript, Livescript, coffeecup, less, jade etc).
+**Resource Converters** provide a powerful, generic and extendible **in-memory conversions workflow** / **assets pipeline**, that is expressive and flexible to cater for all common conversions needs (eg coffeescript, Livescript, coffeecup, less, jade etc).
 
 *note: This file is written in [Literate Coffeescript](http://ashkenas.com/literate-coffeescript): it serves both as *markdown documentation* AND the *actual code*, just like [MasterDefaultsConfig](MasterDefaultsConfig.coffee#Literate-Coffeescript). This file primary location is https://github.com/anodynos/uRequire/blob/master/source/code/config/ResourceConverters.coffee.md & copied over to the urequire.wiki - DONT edit it separatelly in the wiki.*
 
@@ -10,7 +10,7 @@ Each RC instance performs a conversion from one resource format (eg *coffeescrip
 
 RCs work in a serial chain: one RC's [`converted`](#converted) result, is the next RCs [`source`](#source).
 
-## **ResourceConverter workflow** principles
+## **ResourceConverter workflow** principles 
 
 ### **Simple authoring**...
 
@@ -759,7 +759,7 @@ Again loaded as `urequire-rc-livescript` node dependency with this reference.
 
 The following two are for ["iced-coffee-script"](https/github.com/anodynos/urequire-rc-iced-coffee-script) & ["coco"](https/github.com/anodynos/urequire-rc-coco).
 
-        'iced-coffee-script'
+        #'iced-coffee-script' # removed from loaded as default cause of a weird npm error - add it manually (`npm install urequire-rc-iced-coffee-script` and then in your `bundle: resources: [ 'iced-coffee-script', ....]` :-)  
 
 This is what the 'coco' RC [actually looks like](https://github.com/anodynos/urequire-rc-coco/blob/master/source/code/urequire-rc-coco.coffee):
 

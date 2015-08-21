@@ -1,8 +1,6 @@
 ## Simple old CLI
 
-uRequire can be used in its simplest form via the CLI, running `$ urequire ...` (with `npm install urequire-cli -g`). See the [CLI-options](CLI-options).
-
-**Note: You will need a local `urequire` package, i.e `npm install urequire --save-dev`.
+uRequire can be used in its simplest form via the CLI, running `$ urequire ...`. See [Installing uRequire](Installing-uRequire) and [CLI-options](CLI-options).
 
 As a simple CLI example that converts all modules to UMD, you should execute:
 
